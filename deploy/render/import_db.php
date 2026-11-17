@@ -7,7 +7,7 @@ mysqli_options($m, MYSQLI_OPT_SSL_VERIFY_SERVER_CERT, true);
 $m->ssl_set(null, null, null, null, null);
 if (!@$m->real_connect(getenv('DB_HOST'), getenv('DB_USER'), getenv('DB_PASS'), getenv('DB_NAME'), (int) (getenv('DB_PORT') ?: 4000), null, MYSQLI_CLIENT_SSL)) exit('Connexion impossible : ' . mysqli_connect_error() . "\n");
 $m->set_charset('utf8mb4');
-$sql = file_get_contents(__DIR__ . '/../baia-data.sql');
+$sql = file_get_contents($argv[1] ?? (__DIR__ . '/../baia-data.sql'));
 if (!$m->multi_query($sql)) exit('Erreur : ' . $m->error . "\n");
 $n = 0;
 do { $n++; if ($r = $m->store_result()) $r->free(); } while ($m->more_results() && $m->next_result());
