@@ -25,3 +25,13 @@ services:
     App\EventSubscriber\ApiSubscriber:
         arguments:
             $debug: '%kernel.debug%'
+
+    # Sessions stockées en base (table http_sessions) : elles survivent aux redémarrages / mises en veille du serveur.
+    app.native_pdo:
+        class: PDO
+        factory: ['@doctrine.dbal.default_connection', 'getNativeConnection']
+    session.handler.pdo:
+        class: Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler
+        arguments:
+            - '@app.native_pdo'
+            - { db_table: http_sessions, lock_mode: 0 }

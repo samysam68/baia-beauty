@@ -39,9 +39,15 @@ final class Realtime
         return "$h.$p." . self::b64(hash_hmac('sha256', "$h.$p", $secret, true));
     }
 
+    /** Interrupteur global : REALTIME_ENABLED=0 coupe Socket.io + Mercure (ex. hébergement de test sans serveur temps réel). */
+    public function enabled(): bool
+    {
+        return Sms::env('REALTIME_ENABLED') !== '0';
+    }
+
     public function mercureEnabled(): bool
     {
-        return Sms::env('MERCURE_JWT_SECRET') !== '';
+        return $this->enabled() && Sms::env('MERCURE_JWT_SECRET') !== '';
     }
 
     /** Jetons remis au navigateur de l'équipe : Socket.io (données live) + Mercure (notifications). */
@@ -71,7 +77,7 @@ final class Realtime
     public function emit(string $event, array $data): void
     {
         $url = Sms::env('REALTIME_URL');
-        if ($url === '') return;
+        if ($url === '' || !$this->enabled()) return;
         try {
             $this->http->request('POST', rtrim($url, '/') . '/emit', ['json' => ['event' => $event, 'data' => $data, 'room' => 'staff'],
                 'headers' => ['X-Internal-Secret' => Sms::env('REALTIME_SECRET')], 'timeout' => 1.5, 'max_duration' => 2])->getStatusCode();

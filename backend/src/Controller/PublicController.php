@@ -33,6 +33,13 @@ final class PublicController extends BaseApi
         private Otp $otp, private Sms $sms, private Realtime $realtime, private SeoConfig $seoCfg, private Mail $mail, private MailConfig $mailConfig, private Connection $db, private HomeContent $home,
     ) {}
 
+    /** Le navigateur ne tente Socket.io / Mercure que si le serveur les propose (évite des requêtes inutiles). */
+    #[Route('/api/realtime/status', methods: ['GET'])]
+    public function realtimeStatus(): JsonResponse
+    {
+        return $this->ok(['enabled' => $this->realtime->enabled()]);
+    }
+
     #[Route('/api/csrf', methods: ['GET'])]
     public function csrf(): JsonResponse
     {

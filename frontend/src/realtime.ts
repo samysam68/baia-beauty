@@ -79,10 +79,15 @@ const parseNotice = (raw: string) => {
 }
 
 
+/* Le serveur indique s'il propose le temps réel (REALTIME_ENABLED) : sinon on n'ouvre ni Socket.io ni Mercure (pas de requêtes inutiles). */
+let realtimeOn: Promise<boolean> | null = null
+const isRealtimeOn = () => (realtimeOn ??= api<{ enabled: boolean }>('GET', '/api/realtime/status').then((r) => r.enabled).catch(() => true))
+
 /* ---------- Back-office ---------- */
 let stopStaff: (() => void) | null = null
 export async function startStaffRealtime() {
   stopStaff?.()
+  if (!(await isRealtimeOn())) return
   const cfg = await api<{ socketToken: string; mercureToken: string; topics: string[]; hub: string; pushAppId: string | null; externalId: string }>('GET', '/api/admin/realtime')
   const socket: Socket = io(SOCKET_BASE + '/staff', { path: '/socket.io', auth: { token: cfg.socketToken }, transports: ['websocket', 'polling'], reconnectionDelayMax: 10000 })
   socket.on('order:created', (d: { order: Order }) => liveOrder(d.order))
@@ -98,15 +103,18 @@ export const stopStaffRealtime = () => stopStaff?.()
 
 /* ---------- Boutique : visiteurs en ligne (anonyme) ---------- */
 let presence: Socket | null = null
+let presenceStarting = false
 export function startPresence() {
-  if (presence) return
-  presence = io(SOCKET_BASE + '/public', { path: '/socket.io', transports: ['websocket', 'polling'], reconnectionDelayMax: 15000 })
+  if (presence || presenceStarting) return
+  presenceStarting = true
+  void isRealtimeOn().then((on) => { if (on) presence = io(SOCKET_BASE + '/public', { path: '/socket.io', transports: ['websocket', 'polling'], reconnectionDelayMax: 15000 }) })
 }
 
 /* ---------- Client connecté : statut de ses commandes ---------- */
 let stopCustomer: (() => void) | null = null
 export async function startCustomerRealtime() {
   stopCustomer?.()
+  if (!(await isRealtimeOn())) return
   try {
     const cfg = await api<{ mercureToken: string; topics: string[]; hub: string; pushAppId: string | null; externalId: string }>('GET', '/api/me/realtime')
     stopCustomer = mercure(cfg.hub, cfg.topics, cfg.mercureToken, parseNotice)
