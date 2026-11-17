@@ -11,7 +11,10 @@ RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader -
  && mkdir -p var/cache var/log var/sessions public/uploads && chown -R www-data:www-data var public/uploads
 COPY deploy/render/apache.conf /etc/apache2/sites-available/000-default.conf
 COPY deploy/render/start.sh /usr/local/bin/start.sh
-RUN a2dismod -f deflate >/dev/null 2>&1; echo "ServerName localhost
-KeepAlive Off" > /etc/apache2/conf-enabled/baia.conf; chmod +x /usr/local/bin/start.sh && printf 'expose_php=Off\nupload_max_filesize=12M\npost_max_size=14M\nmemory_limit=256M\nopcache.enable=1\n' > /usr/local/etc/php/conf.d/99-baia.ini
+RUN a2dismod -f deflate >/dev/null 2>&1 || true
+RUN printf 'ServerName localhost
+KeepAlive Off
+' > /etc/apache2/conf-enabled/baia.conf
+RUN chmod +x /usr/local/bin/start.sh && printf 'expose_php=Off\nupload_max_filesize=12M\npost_max_size=14M\nmemory_limit=256M\nopcache.enable=1\n' > /usr/local/etc/php/conf.d/99-baia.ini
 ENV APP_ENV=prod
 CMD ["start.sh"]
