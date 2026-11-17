@@ -18,3 +18,4 @@ backend/public/uploads/*
 docs/
 deploy/baia-data.sql
 deploy/render/tidb.env
+deploy/render/render-vars.env
