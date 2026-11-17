@@ -17,3 +17,4 @@ backend/public/uploads/*
 # Documents internes et exports : jamais publiés
 docs/
 deploy/baia-data.sql
+deploy/render/tidb.env
