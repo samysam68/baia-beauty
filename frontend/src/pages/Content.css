@@ -1,0 +1,29 @@
+.cms { max-width: 1000px; }
+.cms__body { display: grid; gap: var(--space-4); font-size: var(--fs-md); line-height: 1.75; max-width: 70ch; }
+.cms__body p { margin: 0; }
+.cms__body .btn { justify-self: start; }
+.cms__img { width: 100%; border-radius: var(--radius-md); }
+
+.faq { display: grid; gap: var(--space-2); max-width: 780px; }
+.faq__item { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-elevated); }
+.faq__item summary { cursor: pointer; list-style: none; padding: 1rem 1.25rem; font-weight: 600; display: flex; justify-content: space-between; gap: var(--space-3); }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: '+'; font-size: 1.3rem; line-height: 1; color: var(--brand-primary); }
+.faq__item[open] summary::after { content: '−'; }
+.faq__item > div { padding: 0 1.25rem 1.1rem; color: var(--text-muted); line-height: 1.7; }
+.faq__item > div p { margin: 0 0 var(--space-2); }
+.faq__more { margin-top: var(--space-6); }
+.faq__more a { color: var(--brand-primary); font-weight: 600; }
+
+.contact { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.contact__form, .contact__info { padding: var(--space-6); }
+.contact__form form { display: grid; gap: var(--space-3); }
+.contact__intro { margin: 0 0 var(--space-3); color: var(--text-muted); }
+.contact__ok { padding: var(--space-4); border-radius: var(--radius-sm); background: var(--bg-soft); color: var(--success); font-weight: 600; }
+.contact__info h2 { margin: 0 0 var(--space-3); font-size: var(--fs-lg); }
+.contact__info h3 { margin: var(--space-6) 0 var(--space-2); font-size: var(--fs-md); }
+.contact__info ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.contact__info a { color: var(--brand-primary); }
+.contact__form .btn { justify-self: start; }
+.hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 800px) { .contact { grid-template-columns: 1fr; } }

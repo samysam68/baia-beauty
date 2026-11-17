@@ -1,0 +1,41 @@
+# Serveur de TEST BAÏA BEAUTY — Caddy : HTTPS automatique (Let's Encrypt), PHP-FPM, Socket.io, Mercure.
+# Les valeurs __DOMAIN__, __BASIC_USER__ et __BASIC_HASH__ sont remplacées par deploy/setup-server.sh.
+
+{
+	# Derrière Vercel : l'adresse IP réelle du visiteur arrive dans X-Forwarded-For (limitation de débit par visiteur)
+	__TRUSTED_PROXIES__
+}
+
+__DOMAIN__ {
+	encode zstd gzip
+	root * /var/www/baia/backend/public
+
+	# Site de test : accès protégé par mot de passe + jamais indexé par Google
+	basic_auth {
+		__BASIC_USER__ __BASIC_HASH__
+	}
+	header {
+		X-Robots-Tag "noindex, nofollow, noarchive"
+		-Server
+	}
+
+	request_body {
+		max_size 12MB
+	}
+
+	# Temps réel (même origine : pas de CORS)
+	@socket path /socket.io/*
+	reverse_proxy @socket 127.0.0.1:3001
+
+	@mercure path /.well-known/mercure*
+	reverse_proxy @mercure 127.0.0.1:3000 {
+		flush_interval -1
+	}
+
+	# Fichiers sensibles : jamais servis
+	@hidden path /.env* /.git* /composer.* /vendor/* /var/* /config/* /src/* /db/* *.sql
+	respond @hidden 404
+
+	php_fastcgi unix//run/php/php8.4-fpm.sock
+	file_server
+}

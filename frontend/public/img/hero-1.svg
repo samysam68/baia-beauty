@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6b9aa"/><stop offset="1" stop-color="#f3dccf"/></linearGradient></defs><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+<rect width="1600" height="640" fill="url(#bg)"/>
+<circle cx="1250" cy="120" r="320" fill="#fff" fill-opacity=".14"/><circle cx="1500" cy="560" r="260" fill="#fff" fill-opacity=".10"/>
+<g transform="translate(640 40) scale(1.15)">
+    <rect x="168" y="285" width="64" height="130" rx="6" fill="#1b1b1f"/>
+    <rect x="168" y="285" width="64" height="14" fill="#c9a24b"/>
+    <rect x="176" y="248" width="48" height="40" fill="#2a2a30"/>
+    <path d="M178 250V200q0-20 22-30l22 30v50z" fill="#c1121f"/>
+    <path d="M182 250V204q0-12 10-18" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/></g><g transform="translate(870 90) scale(1.05)">
+    <rect x="150" y="265" width="100" height="150" rx="14" fill="#e0a56f"/>
+    <rect x="150" y="265" width="100" height="150" rx="14" fill="url(#gl)"/>
+    <rect x="186" y="222" width="28" height="48" fill="#222"/>
+    <rect x="172" y="170" width="56" height="56" rx="8" fill="#111"/>
+    <rect x="200" y="150" width="34" height="14" rx="4" fill="#111"/>
+    <rect x="162" y="320" width="76" height="50" rx="3" fill="#fff" fill-opacity=".85"/>
+    <rect x="170" y="332" width="60" height="5" fill="#222" opacity=".7"/><rect x="170" y="344" width="40" height="4" fill="#222" opacity=".4"/></g><g transform="translate(1060 60) scale(1.1)">
+    <rect x="96" y="120" width="208" height="120" rx="12" fill="#1c1c20" transform="rotate(-4 200 180)"/>
+    <rect x="108" y="132" width="184" height="96" rx="6" fill="#d9d9dd" transform="rotate(-4 200 180)"/>
+    <rect x="86" y="250" width="228" height="150" rx="12" fill="#1c1c20"/>
+    <rect x="102" y="266" width="60" height="50" rx="5" fill="#7d4e3e"/><rect x="172" y="266" width="60" height="50" rx="5" fill="#a57666"/><rect x="242" y="266" width="60" height="50" rx="5" fill="#cd9e8e"/><rect x="102" y="326" width="60" height="50" rx="5" fill="#ebbcac"/><rect x="172" y="326" width="60" height="50" rx="5" fill="#966757"/><rect x="242" y="326" width="60" height="50" rx="5" fill="#be8f7f"/></g></svg>

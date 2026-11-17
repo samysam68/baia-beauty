@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9b48a"/><stop offset="1" stop-color="#f4cfae"/></linearGradient></defs><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+<rect width="1200" height="500" fill="url(#bg)"/><circle cx="1000" cy="100" r="260" fill="#fff" fill-opacity=".14"/>
+<g transform="translate(700 20) scale(.95)">
+    <rect x="182" y="250" width="36" height="170" rx="5" fill="#17171b"/>
+    <rect x="182" y="250" width="36" height="12" fill="#d4a017"/>
+    <rect x="176" y="130" width="48" height="125" rx="8" fill="#242429"/>
+    <rect x="176" y="150" width="48" height="8" fill="#c9a24b"/>
+    <g transform="translate(268 150)"><rect x="-2" y="0" width="4" height="150" fill="#555"/>
+      <path d="M0 150l-14 -6M0 150l14 -6" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M0 142l-14 -6M0 142l14 -6" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M0 134l-14 -6M0 134l14 -6" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M0 126l-14 -6M0 126l14 -6" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M0 118l-14 -6M0 118l14 -6" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M0 110l-14 -6M0 110l14 -6" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M0 102l-14 -6M0 102l14 -6" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M0 94l-14 -6M0 94l14 -6" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M0 86l-14 -6M0 86l14 -6" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M0 78l-14 -6M0 78l14 -6" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M0 70l-14 -6M0 70l14 -6" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M0 62l-14 -6M0 62l14 -6" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M0 54l-14 -6M0 54l14 -6" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M0 46l-14 -6M0 46l14 -6" stroke="#111" stroke-width="3" stroke-linecap="round"/></g></g>
+</svg>

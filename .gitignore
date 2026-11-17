@@ -1,0 +1,19 @@
+# Dépendances et compilations
+node_modules/
+frontend/dist/
+backend/vendor/
+backend/var/
+
+# Secrets locaux : ne jamais publier
+backend/.env.local
+realtime.env
+
+# Fichiers générés
+deploy/baia-deploy.zip
+backend/public/uploads/*
+!backend/public/uploads/team/
+*.log
+
+# Documents internes et exports : jamais publiés
+docs/
+deploy/baia-data.sql

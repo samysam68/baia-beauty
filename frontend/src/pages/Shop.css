@@ -1,0 +1,97 @@
+.shop {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+  align-items: start;
+}
+.shop__toggle {
+  display: none;
+}
+.filters {
+  display: grid;
+  gap: var(--space-6);
+  font-size: var(--fs-sm);
+  position: sticky;
+  top: calc(var(--header-h) + 60px);
+}
+.filters fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.filters legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.filters label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+.filters input[type='range'] {
+  width: 100%;
+  accent-color: var(--brand-primary);
+}
+.filters input[type='checkbox'],
+.filters input[type='radio'] {
+  accent-color: var(--brand-primary);
+}
+.filters__scroll {
+  display: grid;
+  gap: var(--space-2);
+  max-height: 200px;
+  overflow-y: auto;
+}
+.filters .link-accent {
+  justify-self: start;
+}
+.shop__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.shop__sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.shop__sort select {
+  width: auto;
+  padding: 0.5rem 0.8rem;
+}
+@media (max-width: 900px) {
+  .shop {
+    grid-template-columns: 1fr;
+  }
+  .shop__toggle {
+    display: inline-flex;
+    justify-self: start;
+  }
+  .filters {
+    display: none;
+    position: static;
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+  .filters.is-open {
+    display: grid;
+  }
+}
+
+/* Puces de sous-catégories (Crème › Peau sèche, Peau douce…) */
+.subchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 var(--space-5, 20px); }
+.subchips .chip { cursor: pointer; }
+.subchips small { color: var(--text-muted); }

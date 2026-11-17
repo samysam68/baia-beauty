@@ -1,0 +1,9 @@
+{
+  "name": "baia-realtime",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serveur Socket.io : synchronisation instantanée des commandes / stocks / dashboards et compteur de visiteurs en ligne",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "socket.io": "^4.8.1" }
+}

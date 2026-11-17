@@ -1,0 +1,574 @@
+/* =====================================================================
+   PAGE D'ACCUEIL — design « éditorial premium »
+   Titres serif (Cormorant Garamond), intitulés dorés, grandes images,
+   tuiles en arche, bandeaux bleu nuit. Mouvement : apparitions au
+   défilement (Framer Motion, voir components/motion.tsx) + mouvement
+   continu calme (CSS, en bas de ce fichier).
+   ===================================================================== */
+
+/* ---------- Base de la page ---------- */
+.home { --font-display-home: var(--font-display); }
+html[dir='rtl'] .home { --font-display-home: var(--font-ar); } /* le serif latin n'a pas d'arabe */
+.home .section { margin-top: clamp(4rem, 8vw, 7rem); }
+.home .section--last { margin-bottom: clamp(4rem, 8vw, 7rem); }
+.home .section__title,
+.home .concept h2,
+.home .brand-month h2,
+.home .news h2,
+.home .slide__title {
+  font-family: var(--font-display-home);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+.home .section__title { font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.05; }
+
+/* Hero : la couche du dessous (parallaxe) ; le corps de page passe au-dessus */
+.home__hero { position: relative; z-index: 0; }
+.home__body { position: relative; z-index: 1; background: var(--bg); }
+
+/* Petit intitulé doré avec filet */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 0.8rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.kicker::before { content: ''; width: 28px; height: 1px; background: currentColor; flex: none; }
+.kicker--light { color: var(--gold-light); }
+
+/* En-tête de section : intitulé + titre (qui sort de sa ligne) + lien à droite */
+.hhead { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-4); margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.hhead__clip { overflow: hidden; padding-bottom: 0.12em; }
+.hhead .section__title { margin: 0; }
+.hlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--gold);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+}
+.hlink span { display: inline-block; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.hlink:hover span { transform: translateX(5px); }
+html[dir='rtl'] .hlink span { transform: scaleX(-1); }
+html[dir='rtl'] .hlink:hover span { transform: scaleX(-1) translateX(5px); }
+
+/* ---------- 3 avantages : bandeau fin, icônes cerclées d'or ---------- */
+.usps { background: var(--bg-soft); border-bottom: 1px solid var(--border); }
+.usps__row { display: grid; grid-template-columns: repeat(3, 1fr); }
+.usp { display: flex; align-items: center; justify-content: center; gap: var(--space-4); padding: var(--space-6) var(--space-4); }
+.usp + .usp { border-inline-start: 1px solid var(--border); }
+.usp__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  color: var(--text);
+}
+.usp strong { display: block; font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.usp p { margin-top: 3px; font-size: var(--fs-sm); color: var(--text-muted); }
+
+/* ---------- Bandeau de marques qui défile ---------- */
+.marquee {
+  overflow: hidden;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee__track { display: flex; width: max-content; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__row { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+.marquee__row li { display: flex; align-items: center; gap: 2.6rem; padding-inline-end: 2.6rem; white-space: nowrap; }
+.marquee__row a {
+  font-family: var(--font-display-home);
+  font-size: 1.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: 0.78;
+  transition: opacity 0.3s, color 0.3s;
+}
+.marquee__row a:hover { opacity: 1; color: var(--gold); }
+.marquee__row i { color: var(--gold); font-style: normal; font-size: 0.7rem; }
+
+/* ---------- Catégories : tuiles en arche ---------- */
+.cats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+.cat { display: grid; gap: var(--space-3); justify-items: center; text-align: center; }
+.cat__frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 999px 999px 18px 18px;
+  background: var(--bg-soft);
+  isolation: isolate;
+}
+.cat__frame::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: inherit;
+  border: 1px solid var(--gold);
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+.cat:hover .cat__frame::after { opacity: 1; }
+.cat__frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.cat:hover .cat__frame img { transform: scale(1.08); }
+.cat__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.cat__label i { font-style: normal; color: var(--gold); opacity: 0; transform: translateX(-6px); transition: opacity 0.4s, transform 0.4s; }
+.cat:hover .cat__label i { opacity: 1; transform: none; }
+html[dir='rtl'] .cat__label i { transform: scaleX(-1) translateX(-6px); }
+html[dir='rtl'] .cat:hover .cat__label i { transform: scaleX(-1); }
+
+/* ---------- Concept : mise en page magazine ---------- */
+.concept {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: var(--space-6);
+}
+.concept__media { position: relative; z-index: 0; }
+.concept__media::before { /* cadre doré décalé */
+  content: '';
+  position: absolute;
+  inset: 22px -22px -22px 22px;
+  border: 1px solid var(--gold);
+  border-radius: 999px 999px 24px 24px;
+  z-index: -1;
+}
+html[dir='rtl'] .concept__media::before { inset: 22px 22px -22px -22px; }
+.concept__pic { display: block; overflow: hidden; border-radius: 999px 999px 24px 24px; background: var(--bg-soft); }
+.concept__pic img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.concept__body { position: relative; display: grid; gap: var(--space-4); justify-items: start; padding-inline-end: var(--space-4); }
+.concept__body::before { /* grand guillemet serif en filigrane */
+  content: '“';
+  position: absolute;
+  top: -1.6rem;
+  inset-inline-start: -0.5rem;
+  font-family: var(--font-display-home);
+  font-size: 9rem;
+  line-height: 0.6;
+  color: var(--gold);
+  opacity: 0.22;
+  pointer-events: none;
+}
+.concept h2 { font-size: clamp(2.2rem, 3.8vw, 3.5rem); line-height: 1.04; }
+.concept__text { max-width: 48ch; font-size: 1.05rem; line-height: 1.75; color: var(--text-muted); }
+
+/* Bouton « ligne » : texte en capitales + filet doré qui s'étire au survol */
+.btn-line {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.45rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.btn-line::after { content: ''; position: absolute; inset-inline: 0; bottom: 0; height: 1px; background: var(--gold); transform: scaleX(0.35); transform-origin: left; transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); }
+html[dir='rtl'] .btn-line::after { transform-origin: right; }
+.btn-line:hover::after { transform: scaleX(1); }
+.btn-line span { display: inline-block; transition: transform 0.35s; }
+.btn-line:hover span { transform: translateX(5px); }
+html[dir='rtl'] .btn-line span { transform: scaleX(-1); }
+html[dir='rtl'] .btn-line:hover span { transform: scaleX(-1) translateX(5px); }
+
+/* ---------- Concept : logo BAÏA mis en scène (visuel par défaut, sans image choisie) ---------- */
+.concept__pic--brand {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(120% 90% at 50% 22%, #ffffff 0%, var(--ivory) 58%, #f1ebe0 100%);
+  border: 1px solid var(--border);
+}
+.brandart__glow { /* halo doré qui dérive lentement */
+  position: absolute;
+  z-index: -1;
+  top: 8%;
+  left: 50%;
+  width: 90%;
+  aspect-ratio: 1;
+  margin-left: -45%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(231 200 146 / 26%), transparent 64%);
+  filter: blur(28px);
+}
+.brandart__arch { /* arches dorées en filigrane, à l'intérieur de l'arche */
+  position: absolute;
+  border: 1px solid rgb(201 164 108 / 55%);
+  border-radius: 999px 999px 16px 16px;
+  pointer-events: none;
+}
+.brandart__arch--1 { inset: 18px; border-color: rgb(201 164 108 / 70%); }
+.brandart__arch--2 { inset: 34px; border-color: rgb(23 46 72 / 14%); border-radius: 999px 999px 10px 10px; }
+.brandart__center { position: relative; display: grid; justify-items: center; gap: 1.1rem; padding: 0 12%; text-align: center; }
+.concept__pic--brand .brandart__logo { width: min(100%, 297px); height: auto; aspect-ratio: auto; object-fit: contain; }
+.brandart__rule { width: 56px; height: 1px; background: var(--gold); }
+.brandart__tag { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--navy); }
+html[dir='rtl'] .brandart__tag { letter-spacing: 0.04em; }
+.brandart__sheen { /* reflet doré qui traverse l'arche */
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 38%, rgb(201 164 108 / 18%) 50%, transparent 62%);
+  transform: translateX(-120%);
+}
+
+/* ---------- Choix de la semaine : cartes affinées (portée : accueil seulement) ---------- */
+.home .picks .pcard__media { border-radius: 16px; margin-bottom: var(--space-3); }
+.home .picks .pcard__imglink img { transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.home .picks .pcard:hover .pcard__imglink img { transform: scale(1.07); }
+.home .picks .pcard__brand { font-size: var(--fs-xs); letter-spacing: 0.18em; color: var(--gold); }
+.home .picks .pcard__name { font-size: 1rem; font-weight: 500; }
+.home .picks .pcard__quick { inset-inline: 12px; bottom: 12px; background: var(--ivory); color: var(--navy); font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; }
+.home .picks .pcard__wish { background: rgb(251 248 243 / 92%); }
+
+/* ---------- Marque du mois : visuel cinématique ---------- */
+.brand-month__wrap { border-radius: 28px; overflow: hidden; }
+.brand-month {
+  position: relative;
+  display: block;
+  min-height: clamp(380px, 46vw, 540px);
+  overflow: hidden;
+  background: var(--navy);
+  color: var(--ivory);
+}
+.brand-month img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.brand-month::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(23 46 72 / 88%) 0%, rgb(23 46 72 / 58%) 46%, rgb(23 46 72 / 18%) 100%);
+}
+.brand-month__txt {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  align-content: center;
+  min-height: inherit;
+  max-width: 580px;
+  padding: clamp(2rem, 5vw, 4.5rem);
+}
+.brand-month h2 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; }
+.brand-month p:not(.kicker) { max-width: 42ch; font-size: 1.05rem; line-height: 1.7; color: rgb(251 248 243 / 82%); }
+.btn-ghost {
+  margin-top: var(--space-2);
+  border: 1px solid rgb(251 248 243 / 55%);
+  background: transparent;
+  color: var(--ivory);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 0.4s, color 0.4s, border-color 0.4s;
+}
+.brand-month:hover .btn-ghost { background: var(--ivory); color: var(--navy); border-color: var(--ivory); opacity: 1; }
+
+/* ---------- Réseaux sociaux : vignettes avec légende au survol ---------- */
+.social { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.75rem, 1.5vw, 1.25rem); }
+.social__item { position: relative; display: block; overflow: hidden; border-radius: 18px; background: var(--bg-soft); isolation: isolate; }
+.social__pic { display: block; }
+.social__pic img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.social__item:hover .social__pic img { transform: scale(1.07); }
+.social__item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 52%, rgb(23 46 72 / 78%));
+  opacity: 0.7;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.social__item:hover::after { opacity: 1; }
+.social__cap {
+  position: absolute;
+  inset-inline: 14px;
+  bottom: 14px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ivory);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  opacity: 0.88;
+  transform: translateY(6px);
+  transition: opacity 0.4s, transform 0.4s;
+}
+.social__item:hover .social__cap { opacity: 1; transform: none; }
+
+/* ---------- Newsletter : bandeau bleu nuit ---------- */
+.news {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  text-align: center;
+  padding: clamp(3rem, 7vw, 5.5rem) var(--space-6);
+  border-radius: 28px;
+  background: var(--navy);
+  color: var(--ivory);
+}
+.news__glow {
+  position: absolute;
+  z-index: -1;
+  top: -45%;
+  inset-inline-end: -12%;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(231 200 146 / 38%), transparent 62%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+.news .kicker { margin-bottom: 0; }
+.news h2 { max-width: 18ch; font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.05; }
+.news__text { max-width: 46ch; color: rgb(251 248 243 / 78%); }
+.news__row {
+  display: flex;
+  gap: 0.5rem;
+  width: min(100%, 540px);
+  margin-top: var(--space-2);
+  padding: 6px;
+  border: 1px solid rgb(251 248 243 / 30%);
+  border-radius: var(--radius-pill);
+}
+.news input { flex: 1; min-width: 0; padding: 0.9rem 1.2rem; border: 0; background: transparent; color: var(--ivory); font: inherit; outline: none; }
+.news input::placeholder { color: rgb(251 248 243 / 55%); }
+.news .btn-accent { padding: 0.9rem 1.7rem; background: var(--gold); color: var(--navy); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.news .btn-accent:hover { opacity: 1; background: var(--gold-pale); }
+.news .err { font-size: var(--fs-sm); color: #ffb4bd; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .cats { grid-template-columns: repeat(4, 1fr); }
+  .concept { grid-template-columns: 1fr; gap: var(--space-8); }
+  .concept__media { max-width: 520px; }
+}
+@media (max-width: 900px) {
+  .usps__row { grid-template-columns: 1fr; }
+  .usp { justify-content: flex-start; padding: var(--space-4) 0; }
+  .usp + .usp { border-inline-start: 0; border-top: 1px solid var(--border); }
+  .social { grid-template-columns: repeat(2, 1fr); }
+  .hhead { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .cats { grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+  .cat__label { font-size: 0.625rem; letter-spacing: 0.1em; }
+  .concept__body::before { display: none; }
+}
+@media (max-width: 480px) {
+  .cats { grid-template-columns: repeat(2, 1fr); }
+  .news__row { flex-direction: column; border: 0; padding: 0; }
+  .news input { border: 1px solid rgb(251 248 243 / 30%); border-radius: var(--radius-pill); }
+}
+
+/* ---------- Bascule 3D des visuels au survol (flip) ---------- */
+.cat__frame,
+.pcard__media,
+.team__card a { perspective: 1000px; }
+
+.flip {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Le curseur sur la boîte la retourne ; le focus clavier fait de même.
+   Aucun événement JS n'est nécessaire : le survol est géré par le CSS. */
+.cat:hover .flip,
+.cat:focus-visible .flip,
+.pcard__media:hover .flip,
+.pcard:focus-within .flip,
+.team__card:hover .flip,
+.team__card:focus-within .flip { transform: rotateY(180deg); }
+
+.flip__face--front {
+  display: block;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip__face--back {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.4rem;
+  padding: clamp(0.75rem, 8%, 1.5rem);
+  text-align: center;
+  background: var(--bg-soft);
+  color: var(--text);
+  border-radius: inherit;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip__brand { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.flip__title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; line-height: 1.12; }
+.flip__meta { font-size: var(--fs-sm); font-weight: 600; color: var(--brand-primary); }
+.flip__hint { font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+
+/* Les boutons du visuel produit restent au-dessus de la face retournée. */
+.pcard__media .pcard__wish,
+.pcard__media .pcard__quick { z-index: 2; }
+
+/* Le cadre doré du bloc « concept » déborde de 22 px dans une gouttière de
+   16 px sur les petits écrans : le décalage est ramené dans la gouttière
+   pour supprimer les 6 px de défilement horizontal (cadre inchangé). */
+@media (max-width: 520px) {
+  .concept__media::before { inset: 18px -12px -18px 12px; }
+}
+
+/* Les boutons de l'accueil : le transform appartient à Framer Motion (soulèvement / enfoncement) ;
+   le CSS ne garde que l'opacité et les couleurs, pour éviter deux moteurs sur la même propriété. */
+.home .btn { transition: opacity 0.15s, background-color 0.4s, color 0.4s, border-color 0.4s; }
+.home .btn:active { transform: none; }
+
+/* Animations coupées par le superadmin : pas de bascule 3D */
+html.no-anim .flip { transform: none !important; }
+html.no-anim .flip__face--back { display: none; }
+
+/* ---------- Règles partagées avec d'autres pages (équipe <Reveal>, étiquettes, badges) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+.reveal .section__title { position: relative; display: inline-block; }
+.reveal .section__title::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -6px;
+  height: 2px;
+  width: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #c9a46c, #f3d9a6, #c9a46c);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html[dir='rtl'] .reveal .section__title::after { transform-origin: right center; }
+.reveal.is-in .section__title::after { transform: scaleX(0.28); }
+.section__head .link-accent { position: relative; transition: letter-spacing 0.3s, color 0.3s; }
+.section__head .link-accent:hover { letter-spacing: 0.14em; }
+
+.eyebrow { background: linear-gradient(90deg, currentColor 40%, #c9a46c 50%, currentColor 60%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: eyebrow-shine 5s linear infinite; }
+@keyframes eyebrow-shine { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+.pcard__badge { animation: badge-pulse 2.4s ease-in-out infinite; }
+@keyframes badge-pulse { 50% { transform: scale(1.1); } }
+
+/* =====================================================================
+   Mouvement CONTINU (ne s'arrête jamais) — calme et premium.
+   Affiché pour tout le monde tant que l'interrupteur « Animations » du
+   back-office est activé (classe html.no-anim absente).
+   ===================================================================== */
+@keyframes baia-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes baia-float-sm { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes baia-kenburns { 0% { transform: scale(1.06) translate(0, 0); } 50% { transform: scale(1.16) translate(-1.5%, 1.5%); } 100% { transform: scale(1.06) translate(0, 0); } }
+@keyframes baia-marquee { to { transform: translateX(-50%); } }
+@keyframes baia-marquee-rtl { to { transform: translateX(50%); } }
+@keyframes baia-star { to { transform: rotate(360deg); } }
+@keyframes baia-glow { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-8%, 10%) scale(1.12); } }
+@keyframes baia-line { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+html:not(.no-anim) .marquee__track { animation: baia-marquee 34s linear infinite; }
+html:not(.no-anim) .marquee__row i { animation: baia-star 8s linear infinite; }
+html:not(.no-anim) html[dir='rtl'] .marquee__track, html[dir='rtl']:not(.no-anim) .marquee__track { animation-name: baia-marquee-rtl; }
+
+html:not(.no-anim) .usp__icon { animation: baia-float-sm 5s ease-in-out infinite; }
+html:not(.no-anim) .usp:nth-child(2) .usp__icon { animation-delay: -1.6s; }
+html:not(.no-anim) .usp:nth-child(3) .usp__icon { animation-delay: -3.2s; }
+
+html:not(.no-anim) .cats .cat { animation: baia-float 6s ease-in-out infinite; animation-delay: calc(var(--n, 0) * -0.75s); will-change: transform; }
+
+html:not(.no-anim) .concept__pic:not(.concept__pic--brand) img { animation: baia-kenburns 20s ease-in-out infinite; transform-origin: center; will-change: transform; }
+html:not(.no-anim) .brandart__glow { animation: baia-glow 11s ease-in-out infinite; }
+html:not(.no-anim) .brandart__center { animation: baia-float-sm 6s ease-in-out infinite; }
+html:not(.no-anim) .brandart__sheen { animation: brandart-sheen 7s 1.5s ease-in-out infinite; }
+html:not(.no-anim) .brandart__arch--2 { animation: baia-line 4s ease-in-out infinite; }
+@keyframes brandart-sheen { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+html:not(.no-anim) .brand-month img { animation: baia-kenburns 24s ease-in-out infinite; transform-origin: center; will-change: transform; }
+
+html:not(.no-anim) .picks > *:nth-child(1) .pcard { animation: baia-float-sm 6s ease-in-out infinite; }
+html:not(.no-anim) .picks > *:nth-child(2) .pcard { animation: baia-float-sm 6s ease-in-out infinite; animation-delay: -1.5s; }
+html:not(.no-anim) .picks > *:nth-child(3) .pcard { animation: baia-float-sm 6s ease-in-out infinite; animation-delay: -3s; }
+html:not(.no-anim) .picks > *:nth-child(4) .pcard { animation: baia-float-sm 6s ease-in-out infinite; animation-delay: -4.5s; }
+
+html:not(.no-anim) .social__pic { animation: baia-float 6s ease-in-out infinite; animation-delay: calc(var(--n, 0) * -0.8s); }
+
+html:not(.no-anim) .news__glow { animation: baia-glow 12s ease-in-out infinite; }
+html:not(.no-anim) .kicker::before { animation: baia-line 3s ease-in-out infinite; }
+
+/* Mouvement réduit (système) : seules les petites choses partagées se figent */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal .section__title::after { transform: scaleX(0.28); transition: none; }
+  .pcard__badge, .eyebrow { animation: none !important; }
+  .eyebrow { -webkit-text-fill-color: currentColor; }
+}
+
+/* Animations coupées par le superadmin (Back-office → Page d'accueil → Animations) */
+html.no-anim *, html.no-anim *::before, html.no-anim *::after { animation: none !important; transition: none !important; }
+html.no-anim .reveal { opacity: 1; transform: none; }
+html.no-anim .reveal .section__title::after { transform: scaleX(0.28); }
+html.no-anim .eyebrow { -webkit-text-fill-color: currentColor; }

@@ -1,0 +1,13 @@
+.rv__ok { padding: 0.8rem 1rem; margin-bottom: var(--space-4); border-radius: var(--radius-sm); background: #dcfce7; color: #166534; font-size: var(--fs-sm); }
+.rv__form { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); max-width: 640px; }
+.rv__rate { display: flex; align-items: center; gap: 4px; font-size: var(--fs-sm); }
+.rv__rate span { margin-inline-end: var(--space-2); font-weight: 500; }
+.rv__rate button { font-size: 1.6rem; line-height: 1; color: var(--border); }
+.rv__rate button.is-on { color: #f5a623; }
+.rv__verified { color: var(--success); font-weight: 600; }
+.rv__title { font-weight: 600; margin-bottom: 2px; }
+.rv__dist { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: 4px; width: 100%; font-size: var(--fs-xs); color: var(--text-muted); }
+.rv__dist li { display: grid; grid-template-columns: 24px 1fr 22px; align-items: center; gap: 6px; }
+.rv__dist i { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.rv__dist b { display: block; height: 100%; background: #f5a623; }
+.review__avatar { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--ph-1); color: #111; font-weight: 700; }

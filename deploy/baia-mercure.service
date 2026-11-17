@@ -1,0 +1,20 @@
+[Unit]
+Description=BAIA - Hub Mercure (notifications temps reel)
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/var/www/baia/realtime
+EnvironmentFile=/etc/baia/realtime.env
+Environment=SERVER_NAME=http://127.0.0.1:3000
+Environment="GLOBAL_OPTIONS=admin off"
+Environment=MERCURE_PUBLISHER_JWT_ALG=HS256
+Environment=MERCURE_SUBSCRIBER_JWT_ALG=HS256
+ExecStart=/usr/local/bin/mercure run --config /var/www/baia/realtime/Caddyfile
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,129 @@
+.pcard {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+}
+.pcard__media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-2);
+  background: var(--bg-soft);
+}
+.pcard__imglink,
+.pcard__imglink img {
+  display: block;
+  width: 100%;
+}
+.pcard__imglink img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.pcard:hover .pcard__imglink img {
+  transform: scale(1.04);
+}
+.pcard__badge {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff;
+  background: var(--navy);
+}
+.pcard__badge--bestSeller,
+.pcard__badge--sale {
+  background: var(--brand-primary);
+}
+.pcard__wish {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 85%);
+  color: #111;
+}
+.pcard__wish.is-on {
+  color: var(--brand-primary);
+}
+.pcard__quick {
+  position: absolute;
+  inset-inline: 10px;
+  bottom: 10px;
+  padding: 0.65rem;
+  text-align: center;
+  border-radius: var(--radius-pill);
+  background: var(--navy);
+  color: #fff;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.pcard:hover .pcard__quick,
+.pcard__quick:focus-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .pcard__quick {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pcard__name {
+  font-size: var(--fs-md);
+  font-weight: 500;
+}
+.pcard__price {
+  font-size: var(--fs-sm);
+  color: var(--brand-primary);
+  font-weight: 600;
+}
+.pcard__price small {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.pcard__price s {
+  margin-inline-start: 0.5rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.pcard__oos {
+  font-size: var(--fs-xs);
+  color: var(--danger);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+.stars__base {
+  position: relative;
+  color: var(--border);
+  letter-spacing: 1px;
+}
+.stars__fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #f5a623;
+}
+.stars__count {
+  color: var(--text-muted);
+}

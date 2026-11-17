@@ -1,0 +1,8 @@
+frontend/node_modules
+backend/vendor
+backend/var
+backend/.env.local
+realtime
+deploy/baia-deploy.zip
+docs
+.git

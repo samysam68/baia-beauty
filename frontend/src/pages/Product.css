@@ -1,0 +1,215 @@
+.pdp {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: start;
+}
+.pdp__main {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+.pdp__thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+.pdp__thumbs img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  width: 100%;
+  border-radius: var(--radius-sm);
+}
+.pdp__info {
+  display: grid;
+  gap: var(--space-4);
+}
+.pdp__title {
+  font-size: var(--fs-xl);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.pdp__price {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.pdp__price s {
+  font-size: var(--fs-md);
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-inline-start: 0.5rem;
+}
+.pdp__label {
+  font-size: var(--fs-sm);
+  margin-bottom: var(--space-2);
+}
+.swatches,
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--border);
+}
+.swatch.is-on {
+  box-shadow: 0 0 0 2px var(--text);
+}
+.pdp__facts {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  background: var(--bg-soft);
+  border-radius: var(--radius-sm);
+}
+.pdp__facts li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.pdp__facts .good {
+  color: var(--success);
+}
+.pdp__facts .warn {
+  color: #b45309;
+}
+.pdp__facts .bad {
+  color: var(--danger);
+}
+.pdp__buy {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+.pdp__add {
+  flex: 1;
+}
+.pdp__add:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.pdp__wish {
+  border: 1px solid var(--border);
+}
+.pdp__wish.is-on {
+  color: var(--brand-primary);
+}
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+.qty button {
+  width: 24px;
+  height: 24px;
+  color: var(--text-muted);
+}
+.pdp__usp {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.pdp__usp li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tabs {
+  display: flex;
+  gap: var(--space-6);
+  border-bottom: 1px solid var(--border);
+}
+.tabs button {
+  padding: 0.7rem 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tabs button.is-on {
+  color: var(--text);
+  border-bottom-color: var(--text);
+  font-weight: 600;
+}
+.tabs__panel {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.reviews {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: var(--space-8);
+}
+.reviews__score {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  justify-items: start;
+}
+.reviews__score strong {
+  font-size: 3rem;
+  line-height: 1;
+}
+.reviews__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-6);
+}
+.review {
+  display: flex;
+  gap: var(--space-4);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border);
+}
+.review img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex: none;
+}
+.review__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: 4px;
+}
+.review small {
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .pdp {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  .reviews {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pdp__thumbs { grid-template-columns: repeat(4, 1fr); }
+.pdp__thumbs button { position: relative; padding: 0; border-radius: var(--radius-sm); overflow: hidden; outline: 2px solid transparent; }
+.pdp__thumbs button.is-on { outline-color: var(--text); }
+.pdp__vid span { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(0 0 0 / 35%); color: #fff; font-size: 1.4rem; }
+video.pdp__main { background: #000; object-fit: cover; }

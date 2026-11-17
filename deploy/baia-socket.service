@@ -1,0 +1,17 @@
+[Unit]
+Description=BAIA - Socket.io (donnees live)
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/var/www/baia/realtime
+EnvironmentFile=/etc/baia/realtime.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,34 @@
+.brandgrid {
+  list-style: none;
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+.brandtile {
+  display: grid;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+.brandtile img {
+  width: 100%;
+  aspect-ratio: 12 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  transition: transform 0.3s;
+}
+.brandtile:hover img {
+  transform: scale(1.02);
+}
+.brandhero img {
+  width: 100%;
+  height: clamp(160px, 26vw, 300px);
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+@media (max-width: 900px) {
+  .brandgrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
