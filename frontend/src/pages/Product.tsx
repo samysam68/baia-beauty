@@ -63,7 +63,11 @@ function ProductView({ productId }: { productId: number }) {
   const [tab, setTab] = useState<'description' | 'howTo' | 'details'>('description')
 
   const [media, setMedia] = useState<'video' | number>(0)
-  const gallery = [product.img, ...product.gallery, ...(category?.img ? [category.img] : [])].slice(0, 4)
+  // Galerie = photos du produit uniquement (sans doublon) ; une photo dont le lien est cassé disparaît, et il reste l'image BAÏA par défaut
+  const [badImgs, setBadImgs] = useState<string[]>([])
+  const okImgs = Array.from(new Set([product.img, ...product.gallery])).filter((g) => g && !badImgs.includes(g)).slice(0, 6)
+  const gallery = okImgs.length ? okImgs : ['/brand/placeholder.png']
+  const markBad = (src: string) => setBadImgs((b) => (b.includes(src) ? b : [...b, src]))
   useEffect(() => { trackEvent('view_product', product.id) }, [product.id])
   const fromPrice = product.sizes.length ? Math.min(...product.sizes.map((x) => x.price)) : product.price
   useSeo({
@@ -104,10 +108,10 @@ function ProductView({ productId }: { productId: number }) {
         <div className="pdp__gallery">
           {media === 'video' && product.video
             ? <video className="pdp__main" src={product.video} poster={product.img} controls autoPlay muted playsInline />
-            : <img className="pdp__main" src={gallery[typeof media === 'number' ? media : 0]} alt={`${brand?.name} ${product.name}`} />}
+            : (() => { const cur = gallery[Math.min(typeof media === 'number' ? media : 0, gallery.length - 1)]; return <img className="pdp__main" src={cur} alt={`${brand?.name} ${product.name}`} onError={() => markBad(cur)} /> })()}
           <div className="pdp__thumbs">
-            {gallery.map((src, i) => (
-              <button type="button" key={i} className={media === i ? 'is-on' : ''} onClick={() => setMedia(i)} aria-label={`${product.name} ${i + 1}`}><img src={src} alt="" loading="lazy" /></button>
+            {gallery.length > 1 && gallery.map((src, i) => (
+              <button type="button" key={src} className={media === i ? 'is-on' : ''} onClick={() => setMedia(i)} aria-label={`${product.name} ${i + 1}`}><img src={src} alt="" loading="lazy" onError={() => markBad(src)} /></button>
             ))}
             {product.video && <button type="button" className={`pdp__vid${media === 'video' ? ' is-on' : ''}`} onClick={() => setMedia('video')} aria-label={t('product.video')}><img src={product.img} alt="" /><span aria-hidden="true">▶</span></button>}
           </div>
