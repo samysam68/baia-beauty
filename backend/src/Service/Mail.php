@@ -51,7 +51,7 @@ final class Mail
         $c = $this->cfg->full();
         if (!$c['enabled'] || $c['host'] === '' || $c['fromEmail'] === '') return $this->log($to, $subject, $type, false, 'SMTP non configuré');
         if (!filter_var($to, FILTER_VALIDATE_EMAIL)) return $this->log($to, $subject, $type, false, 'Adresse destinataire invalide');
-        // Jusqu'à 3 essais : si le fournisseur limite le débit (« too many emails per second »…), on patiente 1 s puis 2 s avant de réessayer.
+        // Jusqu'à 3 essais : si le fournisseur limite le débit (« too many emails per second »…), on patiente 3 s puis 6 s avant de réessayer.
         for ($attempt = 1; ; $attempt++) {
             try {
                 $auth = $c['username'] !== '' ? rawurlencode($c['username']) . ':' . rawurlencode($c['password']) . '@' : '';
@@ -68,7 +68,7 @@ final class Mail
                 return $this->log($to, $subject, $type, true, null);
             } catch (\Throwable $e) {
                 if (isset($old) && $old !== false) ini_set('default_socket_timeout', (string) $old);
-                if ($attempt < 3 && preg_match('/too many|rate.?limit|throttl|try again|temporar/i', $e->getMessage())) { sleep($attempt); continue; }
+                if ($attempt < 3 && preg_match('/too many|rate.?limit|throttl|try again|temporar/i', $e->getMessage())) { sleep($attempt * 3); continue; }
                 $msg = preg_replace('#//[^@\s]*@#', '//***@', $e->getMessage()) ?? 'Erreur SMTP';
                 return $this->log($to, $subject, $type, false, mb_substr($msg, 0, 280));
             }

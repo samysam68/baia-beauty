@@ -31,6 +31,7 @@ final class PublicController extends BaseApi
         private Collections $cols, private Products $products, private Orders $orders, private Settings $settings,
         private Reports $reports, private Accounts $accounts, private CsrfTokenManagerInterface $csrf,
         private Otp $otp, private Sms $sms, private Realtime $realtime, private SeoConfig $seoCfg, private Mail $mail, private MailConfig $mailConfig, private Connection $db, private HomeContent $home,
+        private \App\Service\Deferred $deferred,
     ) {}
 
     /** Fiche produit complete (textes, galerie) : le catalogue ne renvoie qu'une liste allegee. */
@@ -106,7 +107,7 @@ final class PublicController extends BaseApi
         $order = $res['order'];
         $this->sms->orderConfirmation($order);
         $this->mail->orderDocument($order, 'order'); // bon de commande envoyé automatiquement (si SMTP actif et e-mail renseigné)
-        $this->mail->newOrderAlert($order); // alerte e-mail à la boutique pour chaque nouvelle commande
+        $this->deferred->add(fn () => $this->mail->newOrderAlert($order)); // alerte e-mail à la boutique, envoyée APRÈS la réponse au client
         $this->realtime->orderCreated($order, $this->realtime->lowStock($res['stock']));
         $this->realtime->stockChanged($res['stock']);
         if (!empty($in['sessionKey']) && preg_match('/^[A-Za-z0-9_-]{8,64}$/', (string) $in['sessionKey'])) {

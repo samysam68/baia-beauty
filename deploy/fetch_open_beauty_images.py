@@ -80,7 +80,7 @@ def main():
     found = {s: u for s, u in cache.items() if u and s in set(skus)}
     print(f'Terminé : {len(found)} photo(s) libre(s) trouvée(s) sur {len(skus)} produits sans image ({round(100 * len(found) / max(len(skus), 1))} %).')
 
-    out = ['SET NAMES utf8mb4;', 'DROP TABLE IF EXISTS stage_obf;', 'CREATE TABLE stage_obf (sku VARCHAR(60) PRIMARY KEY, url VARCHAR(255)) DEFAULT CHARSET=utf8mb4;']
+    out = ['SET NAMES utf8mb4;', 'DROP TABLE IF EXISTS stage_obf;', 'CREATE TABLE stage_obf (sku VARCHAR(60) PRIMARY KEY, url VARCHAR(255)) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;']
     items = sorted(found.items())
     for i in range(0, len(items), 200):
         out.append('INSERT INTO stage_obf (sku, url) VALUES ' + ','.join(f'({q(s)},{q(u)})' for s, u in items[i:i + 200]) + ';')
