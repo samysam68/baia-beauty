@@ -9,7 +9,7 @@ import type { CollKey, Country, DbState, Order, OrderStatus, Product, Subscriber
  * Chaque modification passe par l'API (validation + droits côté serveur), puis le store est mis à jour avec la réponse.
  */
 export const EMPTY_SETTINGS: DbState['settings'] = {
-  shopName: 'BAIA', currency: 'DZD', vatRate: 19, freeShippingThreshold: 15000, defaultShippingFee: 600, lowStockThreshold: 5, welcomePromo: 'BAIA10',
+  shopName: 'BAIA', currency: 'DZD', vatRate: 19, freeShippingThreshold: 15000, defaultShippingFee: 600, lowStockThreshold: 5, eurRate: 177.6, welcomePromo: 'BAIA10',
   defaultLang: 'fr', orderPrefix: 'BA-', contactEmail: '', contactPhone: '', address: '', legalName: '', taxId: '', tradeRegister: '', smsProvider: '',
   instagram: 'https://www.instagram.com/', tiktok: 'https://www.tiktok.com/', facebook: 'https://www.facebook.com/', docFooter: '', maintenance: false,
   smsOnOrder: true, smsOnStatus: true, otpCheckout: false, siteUrl: '', seoTitle: '', seoDescription: '',
@@ -72,7 +72,11 @@ export async function upsert(k: CollKey, item: Partial<Item> & Record<string, un
   const existing = item.id != null ? list(k).find((x) => x.id === item.id) : undefined
   if (item.id != null && !existing) throw new ApiError(404, 'Élément introuvable')
   // Mise à jour partielle (ex. basculer « actif ») : on renvoie l'élément complet pour que la validation serveur passe.
-  const payload = existing ? { ...existing, ...item } : item
+  let base: Item | undefined = existing
+  if (k === 'products' && existing && !('howTo' in item) && !Object.keys(item).every((x) => x === 'id' || x === 'stock')) {
+    base = (await api<{ product: Item }>('GET', `/api/admin/products/${existing.id}`)).product
+  }
+  const payload = base ? { ...base, ...item } : item
   if (k === 'products' && existing && Object.keys(item).every((x) => x === 'id' || x === 'stock')) {
     const r = await api<{ entity: Product }>('PATCH', `/api/admin/products/${existing.id}/stock`, { stock: item.stock })
     setList(k, list(k).map((x) => (x.id === existing.id ? (r.entity as unknown as Item) : x)))
@@ -109,8 +113,10 @@ export async function saveSeoConfig(cfg: import('./types').SeoConfig) {
 }
 
 export async function updateSettings(patch: Partial<DbState['settings']>) {
+  const rateChanged = patch.eurRate !== undefined && patch.eurRate !== state.settings.eurRate
   const r = await api<{ settings: DbState['settings'] }>('PUT', '/api/admin/settings', patch)
   commit({ ...state, settings: r.settings })
+  if (rateChanged) await loadAdmin() // les prix en dinars des produits importés viennent d'être recalculés
 }
 
 /** Mises à jour poussées en direct par Socket.io (le serveur a déjà validé et enregistré). */

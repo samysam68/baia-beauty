@@ -8,7 +8,7 @@ final class Settings
 {
     public const DEFAULTS = [
         'shopName' => 'BAIA', 'currency' => 'DZD', 'vatRate' => 19, 'freeShippingThreshold' => 15000, 'defaultShippingFee' => 600,
-        'lowStockThreshold' => 5, 'welcomePromo' => 'BAIA10', 'defaultLang' => 'fr', 'orderPrefix' => 'BA-',
+        'lowStockThreshold' => 5, 'eurRate' => 177.6, 'welcomePromo' => 'BAIA10', 'defaultLang' => 'fr', 'orderPrefix' => 'BA-',
         'contactEmail' => 'contact@baia.local', 'contactPhone' => '0550 00 00 00', 'address' => 'Alger, Algérie', 'legalName' => 'BAIA SARL',
         'taxId' => '000000000000000', 'tradeRegister' => '00/00-0000000A00', 'smsProvider' => '', 'instagram' => 'https://www.instagram.com/',
         'tiktok' => 'https://www.tiktok.com/', 'facebook' => 'https://www.facebook.com/',
@@ -18,7 +18,7 @@ final class Settings
         'seoDescription' => 'BAIA, votre boutique beauté en ligne en Algérie et en Tunisie : maquillage, soins du visage et parfums des plus grandes marques. Produits 100 % authentiques, paiement à la livraison.',
     ];
     private const BOOL = ['maintenance', 'smsOnOrder', 'smsOnStatus', 'otpCheckout'];
-    private const NUM = ['vatRate', 'freeShippingThreshold', 'defaultShippingFee', 'lowStockThreshold'];
+    private const NUM = ['vatRate', 'freeShippingThreshold', 'defaultShippingFee', 'lowStockThreshold', 'eurRate'];
     private const PUBLIC = ['shopName', 'currency', 'vatRate', 'freeShippingThreshold', 'defaultShippingFee', 'defaultLang',
         'contactEmail', 'contactPhone', 'address', 'legalName', 'taxId', 'tradeRegister', 'docFooter', 'instagram', 'tiktok', 'facebook', 'maintenance', 'orderPrefix', 'otpCheckout', 'seoTitle', 'seoDescription', 'siteUrl'];
 
@@ -49,7 +49,7 @@ final class Settings
             if (!array_key_exists($k, $in)) continue;
             $v = $in[$k];
             if (in_array($k, self::NUM, true)) {
-                if (!is_numeric($v) || $v < 0 || ($k === 'vatRate' && $v > 100)) { $e[$k] = 'Valeur invalide'; continue; }
+                if (!is_numeric($v) || $v < 0 || ($k === 'vatRate' && $v > 100) || ($k === 'eurRate' && ($v < 1 || $v > 100000))) { $e[$k] = 'Valeur invalide'; continue; }
                 $clean[$k] = (string) $v;
             } elseif (in_array($k, self::BOOL, true)) {
                 $clean[$k] = $v ? '1' : '0';
@@ -66,9 +66,19 @@ final class Settings
             }
         }
         if ($e) return $e;
+        $oldRate = $this->all()['eurRate'];
         foreach ($clean as $k => $v) {
             $this->db->executeStatement('INSERT INTO settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)', [$k, $v]);
         }
+        // Le taux euro -> dinar a change : on recalcule le prix en dinars des produits qui ont un prix en euros
+        if (isset($clean['eurRate']) && abs((float) $clean['eurRate'] - (float) $oldRate) > 0.00001) $this->applyEurRate((float) $clean['eurRate']);
         return [];
+    }
+
+    /** Prix en dinars = prix en euros x taux, pour les produits importes avec un prix en euros. @return int nombre de produits mis a jour */
+    public function applyEurRate(?float $rate = null): int
+    {
+        $rate ??= (float) $this->all()['eurRate'];
+        return (int) $this->db->executeStatement('UPDATE products SET price = ROUND(price_eur * ?, 2) WHERE price_eur IS NOT NULL AND price_eur > 0', [$rate]);
     }
 }

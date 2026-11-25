@@ -41,6 +41,7 @@ export default function SettingsPage() {
     if (s.vatRate < 0 || s.vatRate > 100) e.vatRate = 'Entre 0 et 100'
     if (s.freeShippingThreshold < 0) e.freeShippingThreshold = 'Valeur ≥ 0'
     if (s.defaultShippingFee < 0) e.defaultShippingFee = 'Valeur ≥ 0'
+    if (!(s.eurRate >= 1)) e.eurRate = 'Taux supérieur ou égal à 1'
     if (s.contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.contactEmail)) e.contactEmail = 'E-mail invalide'
     for (const k of ['instagram', 'tiktok', 'facebook'] as const) if (s[k] && !/^https:\/\//.test(s[k])) e[k] = 'Doit commencer par https://'
     setErr(e)
@@ -71,6 +72,7 @@ export default function SettingsPage() {
             <div className="form-grid">
               <Field label="TVA incluse (%)" error={err.vatRate}><input className="ainput" type="number" min={0} max={100} value={s.vatRate} onChange={num('vatRate')} /></Field>
               <Field label="Seuil d’alerte de stock"><input className="ainput" type="number" min={0} value={s.lowStockThreshold} onChange={num('lowStockThreshold')} /></Field>
+              <Field label="Taux de change : 1 € = … " error={err.eurRate} hint="Prix en dinars = prix en euros × ce taux, pour les produits importés avec un prix en euros. Enregistrer recalcule tous ces prix."><input className="ainput" type="number" min={1} step={0.1} value={s.eurRate} onChange={num('eurRate')} /></Field>
               <Field label={`Livraison gratuite dès (${s.currency})`} error={err.freeShippingThreshold} hint="Valeur de secours si aucune zone active (voir Livraison)"><input className="ainput" type="number" min={0} value={s.freeShippingThreshold} onChange={num('freeShippingThreshold')} /></Field>
               <Field label={`Frais de livraison par défaut (${s.currency})`} error={err.defaultShippingFee}><input className="ainput" type="number" min={0} value={s.defaultShippingFee} onChange={num('defaultShippingFee')} /></Field>
               <Field label="Code promo de bienvenue (popup newsletter)" className="span-2"><select className="ainput" value={s.welcomePromo} onChange={(e) => set('welcomePromo', e.target.value)}>{db.promos.map((p) => <option key={p.id} value={p.code}>{p.code}</option>)}</select></Field>

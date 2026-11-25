@@ -48,7 +48,7 @@ export default function SeoPage() {
 
   const audit = useMemo(() => {
     const act = db.products.filter((p) => p.active)
-    const noDesc = act.filter((p) => !p.desc.fr.trim())
+    const noDesc = act.filter((p) => !(p.hasDesc ?? !!p.desc.fr.trim()))
     const noImg = act.filter((p) => !p.img || p.img.includes('/brand/placeholder'))
     const names = new Map<string, number>()
     act.forEach((p) => names.set(p.name.toLowerCase(), (names.get(p.name.toLowerCase()) ?? 0) + 1))

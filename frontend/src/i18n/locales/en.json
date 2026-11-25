@@ -128,6 +128,7 @@
     "noReviews": "No reviews yet. Be the first to share yours!"
   },
   "shop": {
+    "more": "Show more ({{n}} products left)",
     "title": "Shop",
     "newTitle": "New arrivals",
     "searchTitle": "Results for “{{q}}”",

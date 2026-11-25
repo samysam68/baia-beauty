@@ -15,6 +15,12 @@ export interface Product {
   name: string
   desc: L3
   howTo: L3
+  /** onglet « Détails » : bénéfices, notes olfactives, ingrédients, caractéristiques */
+  details: L3
+  /** vrai si la fiche a une description (utile quand la liste est allégée) */
+  hasDesc?: boolean
+  /** prix en euros (importé) : le prix en dinars = euros × taux du back-office */
+  priceEur?: number | null
   price: number
   oldPrice?: number
   stock: number
@@ -176,6 +182,8 @@ export interface Settings {
   freeShippingThreshold: number
   defaultShippingFee: number
   lowStockThreshold: number
+  /** taux de change euro → dinar appliqué aux produits importés avec un prix en euros */
+  eurRate: number
   welcomePromo: string
   defaultLang: Lang
   orderPrefix: string

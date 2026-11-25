@@ -20,3 +20,9 @@ deploy/baia-data.sql
 deploy/render/tidb.env
 deploy/render/render-vars.env
 deploy/baia-full.sql
+deploy/client-import.sql
+deploy/backup-*.sql
+Copie de *.xlsx
+TOM.csv
+__pycache__/
+*.pyc

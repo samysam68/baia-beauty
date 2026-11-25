@@ -26,6 +26,8 @@ export default function Shop({ mode }: { mode?: 'new' | 'search' }) {
   const { cat } = useParams<{ cat?: string }>()
   const [params, setParams] = useSearchParams()
   const q = (params.get('q') ?? '').trim().toLowerCase()
+  const PAGE = 48 // nombre de produits affichés à la fois (le catalogue compte plusieurs milliers de références)
+  const [shown, setShown] = useState(PAGE)
 
   const [brands, setBrands] = useState<number[]>([])
   // plafond du curseur = prix le plus élevé du catalogue (arrondi) : aucun produit n'est masqué par défaut
@@ -71,6 +73,7 @@ export default function Shop({ mode }: { mode?: 'new' | 'search' }) {
   // Analyse des recherches : on enregistre chaque mot-clé (et le nombre de résultats) une fois qu'il est saisi
   const rawQ = params.get('q') ?? ''
   const nResults = list.length
+  useEffect(() => { setShown(PAGE) }, [list]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (mode !== 'search' || rawQ.trim().length < 2) return
     const id = setTimeout(() => { trackSession(); beacon('/api/track/search', { sessionKey: sessionKey(), q: rawQ, results: nResults, lang: i18n.resolvedLanguage }) }, 800)
@@ -159,11 +162,18 @@ export default function Shop({ mode }: { mode?: 'new' | 'search' }) {
               <button className="btn btn-primary" onClick={clear}>{t('shop.clear')}</button>
             </div>
           ) : (
-            <div className="grid3">
-              {list.map((p) => (
-                <ProductCard key={p.id} product={p} />
-              ))}
-            </div>
+            <>
+              <div className="grid3">
+                {list.slice(0, shown).map((p) => (
+                  <ProductCard key={p.id} product={p} />
+                ))}
+              </div>
+              {list.length > shown && (
+                <p style={{ textAlign: 'center', marginTop: 'var(--space-6)' }}>
+                  <button className="btn btn-primary" onClick={() => setShown((n) => n + PAGE)}>{t('shop.more', { n: list.length - shown })}</button>
+                </p>
+              )}
+            </>
           )}
         </section>
       </div>

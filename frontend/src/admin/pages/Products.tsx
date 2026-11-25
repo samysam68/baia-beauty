@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ApiError, api } from '../../api'
 import { remove, upsert, useDb } from '../../db/store'
@@ -68,7 +68,8 @@ export function ProductsList() {
 
   const duplicate = async (p: Product) => {
     try {
-    const id = await upsert('products', { ...p, id: undefined, name: `${p.name} (copie)`, sku: `${p.sku}-COPIE`, active: false, sold: 0, views: 0, reviews: 0, createdAt: new Date().toISOString().slice(0, 10) }, p.name)
+    const fullP = (await api<{ product: Product }>('GET', `/api/admin/products/${p.id}`)).product
+    const id = await upsert('products', { ...fullP, id: undefined, name: `${p.name} (copie)`, sku: `${p.sku}-COPIE`, active: false, sold: 0, views: 0, reviews: 0, createdAt: new Date().toISOString().slice(0, 10) }, p.name)
     toast('Produit dupliqué (masqué)'); nav(`/admin/products/${id}`)
     } catch (e) { if (e instanceof ApiError && e.errors.sku) toast("SKU de la copie déjà utilisé : supprimez l'ancienne copie", 'err') }
   }
@@ -107,16 +108,27 @@ export function ProductForm() {
   const existing = id === 'new' ? undefined : db.products.find((p) => p.id === Number(id))
   const [lang, setLang] = useState<'fr' | 'en' | 'ar'>('fr')
   const [errs, setErrs] = useState<Record<string, string>>({})
+  const [loaded, setLoaded] = useState(id === 'new')
   const [p, setP] = useState<Product>(() => existing ?? {
     id: 0, brandId: db.brands[0]?.id ?? 1, cat: db.categories[0]?.key ?? '', sku: `BAIA-${String(Math.max(0, ...db.products.map((x) => x.id)) + 1).padStart(4, '0')}`,
-    name: '', desc: { ...EMPTY_L3 }, howTo: { ...EMPTY_L3 }, price: 0, stock: 0, active: true, isNew: false, img: '', gallery: [], video: '', metaTitle: '', metaDescription: '', shades: [], sizes: [],
+    name: '', desc: { ...EMPTY_L3 }, howTo: { ...EMPTY_L3 }, details: { ...EMPTY_L3 }, price: 0, stock: 0, active: true, isNew: false, img: '', gallery: [], video: '', metaTitle: '', metaDescription: '', shades: [], sizes: [],
     rating: 0, reviews: 0, views: 0, sold: 0, createdAt: new Date().toISOString().slice(0, 10),
   })
 
+  // la liste du back-office est allégée : on charge ici la fiche complète (descriptions, galerie…)
+  useEffect(() => {
+    if (id === 'new') return
+    let ok = true
+    api<{ product: Product }>('GET', `/api/admin/products/${id}`).then((r) => { if (ok) { setP({ ...r.product, details: r.product.details ?? { ...EMPTY_L3 } }); setLoaded(true) } }).catch(() => undefined)
+    return () => { ok = false }
+  }, [id])
+
   if (id !== 'new' && !existing) return <div className="card"><p>Produit introuvable.</p><Link className="abtn" to="/admin/products">← Retour</Link></div>
 
+  if (!loaded) return <p className="muted">Chargement de la fiche…</p>
+
   const set = <K extends keyof Product>(k: K, v: Product[K]) => setP((x) => ({ ...x, [k]: v }))
-  const setL3 = (k: 'desc' | 'howTo', v: string) => setP((x) => ({ ...x, [k]: { ...x[k], [lang]: v } }))
+  const setL3 = (k: 'desc' | 'howTo' | 'details', v: string) => setP((x) => ({ ...x, [k]: { ...x[k], [lang]: v } }))
 
   const validate = () => {
     const e: Record<string, string> = {}
@@ -178,8 +190,9 @@ export function ProductForm() {
           <section className="card">
             <div className="row-between"><h2>Descriptions</h2>
               <div className="seg">{(['fr', 'en', 'ar'] as const).map((l) => <button key={l} className={lang === l ? 'is-on' : ''} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}</div></div>
-            <Field label={`Description (${lang.toUpperCase()})`}><textarea className="ainput" rows={4} dir={lang === 'ar' ? 'rtl' : 'ltr'} value={p.desc[lang]} onChange={(e) => setL3('desc', e.target.value)} maxLength={2000} /></Field>
-            <Field label={`Conseils d'utilisation (${lang.toUpperCase()})`}><textarea className="ainput" rows={3} dir={lang === 'ar' ? 'rtl' : 'ltr'} value={p.howTo[lang]} onChange={(e) => setL3('howTo', e.target.value)} maxLength={1000} /></Field>
+            <Field label={`Description (${lang.toUpperCase()})`}><textarea className="ainput" rows={4} dir={lang === 'ar' ? 'rtl' : 'ltr'} value={p.desc[lang]} onChange={(e) => setL3('desc', e.target.value)} maxLength={5000} /></Field>
+            <Field label={`Conseils d'utilisation (${lang.toUpperCase()})`}><textarea className="ainput" rows={3} dir={lang === 'ar' ? 'rtl' : 'ltr'} value={p.howTo[lang]} onChange={(e) => setL3('howTo', e.target.value)} maxLength={5000} /></Field>
+            <Field label={`Détails : bénéfices, notes olfactives, ingrédients (${lang.toUpperCase()})`} hint="Affiché dans l'onglet « Détails » de la fiche. Une rubrique par paragraphe."><textarea className="ainput" rows={8} dir={lang === 'ar' ? 'rtl' : 'ltr'} value={p.details?.[lang] ?? ''} onChange={(e) => setL3('details', e.target.value)} maxLength={8000} /></Field>
           </section>
 
           <section className="card">

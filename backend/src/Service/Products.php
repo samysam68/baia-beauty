@@ -9,13 +9,17 @@ final class Products
     public function __construct(private Connection $db) {}
 
     /** @return list<array<string,mixed>> produits au format attendu par le frontend */
-    public function all(bool $publicOnly = false, ?int $onlyId = null): array
+    /** $light = liste allegee (sans textes longs ni galerie) pour le catalogue et le back-office : la fiche complete est chargee a l'ouverture d'un produit. */
+    public function all(bool $publicOnly = false, ?int $onlyId = null, bool $light = false): array
     {
         $where = [];
         $params = [];
         if ($publicOnly) $where[] = 'p.is_active = 1';
         if ($onlyId !== null) { $where[] = 'p.id = ?'; $params[] = $onlyId; }
-        $sql = 'SELECT p.*, c.slug AS cat_key FROM products p JOIN categories c ON c.id = p.category_id'
+        $cols = $light
+            ? 'p.id, p.brand_id, p.category_id, p.subcategory_id, p.sku, p.name, p.price, p.old_price, p.price_eur, p.stock, p.badge, p.is_new, p.is_active, p.rating_avg, p.reviews_count, p.views_count, p.sold_count, p.created_at, (LENGTH(TRIM(IFNULL(p.description_fr, \'\'))) > 0) AS has_desc, NULL AS description_fr, NULL AS description_en, NULL AS description_ar, NULL AS how_to_fr, NULL AS how_to_en, NULL AS how_to_ar, NULL AS details_fr, NULL AS details_en, NULL AS details_ar, NULL AS video, NULL AS meta_title, NULL AS meta_description'
+            : 'p.*, (LENGTH(TRIM(IFNULL(p.description_fr, \'\'))) > 0) AS has_desc';
+        $sql = "SELECT $cols, c.slug AS cat_key FROM products p JOIN categories c ON c.id = p.category_id"
             . ($where ? ' WHERE ' . implode(' AND ', $where) : '') . ' ORDER BY p.id';
         $rows = $this->db->fetchAllAssociative($sql, $params);
         if (!$rows) return [];
@@ -37,10 +41,13 @@ final class Products
                 'id' => $id, 'brandId' => (int) $r['brand_id'], 'cat' => $r['cat_key'], 'sub' => $r['subcategory_id'] === null ? null : (int) $r['subcategory_id'], 'sku' => $r['sku'], 'name' => $r['name'],
                 'desc' => ['fr' => (string) $r['description_fr'], 'en' => (string) $r['description_en'], 'ar' => (string) $r['description_ar']],
                 'howTo' => ['fr' => (string) $r['how_to_fr'], 'en' => (string) $r['how_to_en'], 'ar' => (string) $r['how_to_ar']],
+                'details' => ['fr' => (string) $r['details_fr'], 'en' => (string) $r['details_en'], 'ar' => (string) $r['details_ar']],
+                'hasDesc' => (bool) $r['has_desc'],
                 'video' => (string) $r['video'], 'metaTitle' => (string) $r['meta_title'], 'metaDescription' => (string) $r['meta_description'],
+                'priceEur' => $r['price_eur'] === null ? null : (float) $r['price_eur'],
                 'price' => (float) $r['price'], 'oldPrice' => $r['old_price'] === null ? null : (float) $r['old_price'],
                 'stock' => (int) $r['stock'], 'badge' => $r['badge'], 'isNew' => (bool) $r['is_new'], 'active' => (bool) $r['is_active'],
-                'img' => $main ?? '', 'gallery' => $gallery, 'shades' => $shades[$id] ?? [], 'sizes' => $sizes[$id] ?? [],
+                'img' => $main ?? '', 'gallery' => $light ? [] : $gallery, 'shades' => $shades[$id] ?? [], 'sizes' => $sizes[$id] ?? [],
                 'rating' => (float) $r['rating_avg'], 'reviews' => (int) $r['reviews_count'], 'views' => (int) $r['views_count'], 'sold' => (int) $r['sold_count'],
                 'createdAt' => substr((string) $r['created_at'], 0, 10),
             ];
@@ -112,11 +119,14 @@ final class Products
             'brand_id' => $brandId, 'category_id' => (int) $catId, 'subcategory_id' => $subId, 'sku' => $sku, 'name' => $name,
             'description_fr' => $l3('desc', 'fr'), 'description_en' => $l3('desc', 'en'), 'description_ar' => $l3('desc', 'ar'),
             'how_to_fr' => $l3('howTo', 'fr'), 'how_to_en' => $l3('howTo', 'en'), 'how_to_ar' => $l3('howTo', 'ar'),
+            'details_fr' => $l3('details', 'fr'), 'details_en' => $l3('details', 'en'), 'details_ar' => $l3('details', 'ar'),
             'price' => (float) $price, 'old_price' => $old === null ? null : (float) $old, 'stock' => (int) $stock,
             'video' => $video ?: null, 'meta_title' => $metaTitle ?: null, 'meta_description' => $metaDesc ?: null,
             'badge' => $badge ?: null, 'is_new' => !empty($in['isNew']) ? 1 : 0, 'is_active' => !empty($in['active']) ? 1 : 0,
         ];
 
+        // Prix modifie a la main : il ne suit plus le taux euro -> dinar
+        if ($id !== null && abs((float) $this->db->fetchOne('SELECT price FROM products WHERE id = ?', [$id]) - (float) $price) > 0.004) $cols['price_eur'] = null;
         $this->db->beginTransaction();
         try {
             if ($id === null) {

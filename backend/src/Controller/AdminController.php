@@ -218,7 +218,7 @@ final class AdminController extends BaseApi
         $can = fn (array $roles): bool => in_array($role, $roles, true);
         $d = ['me' => $this->accounts->adminOut($u), 'settings' => $this->settings->all(), 'orders' => $this->orders->all()];
         foreach (self::READ as $coll => $roles) {
-            $d[$coll] = $can($roles) ? ($coll === 'products' ? $this->products->all() : $this->cols->all($coll)) : [];
+            $d[$coll] = $can($roles) ? ($coll === 'products' ? $this->products->all(false, null, true) : $this->cols->all($coll)) : [];
         }
         $d['home'] = $can(self::STAFF) ? $this->home->get() : null;
         $d['seoConfig'] = $can(self::SUPER) ? $this->seoCfg->get() : null;
@@ -243,7 +243,7 @@ final class AdminController extends BaseApi
     public function list(string $coll, Request $r): JsonResponse
     {
         $this->user($r, $coll === 'adminUsers' ? self::SUPER : (self::READ[$coll] ?? self::STAFF));
-        $items = $coll === 'products' ? $this->products->all() : ($coll === 'adminUsers' ? $this->accounts->adminList() : $this->cols->all($coll));
+        $items = $coll === 'products' ? $this->products->all(false, null, true) : ($coll === 'adminUsers' ? $this->accounts->adminList() : $this->cols->all($coll));
         return $this->ok(['items' => $items]);
     }
 
@@ -287,6 +287,16 @@ final class AdminController extends BaseApi
         }
         $this->log($u, $r, 'Suppression', ($coll === 'products' ? 'Produit' : ($coll === 'adminUsers' ? 'Utilisateur' : Collections::defs()[$coll]['label'])) . ' #' . $id);
         return $this->ok(['ok' => true]);
+    }
+
+    /** Fiche produit complete pour le formulaire d'edition (le back-office charge une liste allegee). */
+    #[Route('/api/admin/products/{id}', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function productFull(int $id, Request $r): JsonResponse
+    {
+        $this->user($r, self::ALL);
+        $p = $this->products->find($id);
+        if (!$p) throw new ApiException('Produit introuvable', 404);
+        return $this->ok(['product' => $p]);
     }
 
     #[Route('/api/admin/products/{id}/stock', requirements: ['id' => '\d+'], methods: ['PATCH'])]

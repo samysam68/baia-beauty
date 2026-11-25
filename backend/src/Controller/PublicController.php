@@ -33,6 +33,15 @@ final class PublicController extends BaseApi
         private Otp $otp, private Sms $sms, private Realtime $realtime, private SeoConfig $seoCfg, private Mail $mail, private MailConfig $mailConfig, private Connection $db, private HomeContent $home,
     ) {}
 
+    /** Fiche produit complete (textes, galerie) : le catalogue ne renvoie qu'une liste allegee. */
+    #[Route('/api/products/{id}', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function product(int $id): JsonResponse
+    {
+        $p = $this->products->find($id);
+        if (!$p || !$p['active']) throw new ApiException('Produit introuvable', 404);
+        return $this->ok(['product' => $p]);
+    }
+
     /** Le navigateur ne tente Socket.io / Mercure que si le serveur les propose (évite des requêtes inutiles). */
     #[Route('/api/realtime/status', methods: ['GET'])]
     public function realtimeStatus(): JsonResponse
@@ -53,7 +62,7 @@ final class PublicController extends BaseApi
         $c = $this->cols;
         return $this->ok([
             'settings' => $this->settings->public(),
-            'products' => $this->products->all(true),
+            'products' => $this->products->all(true, null, true),
             'categories' => $c->all('categories', true),
             'subcategories' => $c->all('subcategories', true),
             'home' => $this->home->get(),

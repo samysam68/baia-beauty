@@ -213,3 +213,6 @@
 .pdp__thumbs button.is-on { outline-color: var(--text); }
 .pdp__vid span { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(0 0 0 / 35%); color: #fff; font-size: 1.4rem; }
 video.pdp__main { background: #000; object-fit: cover; }
+
+/* textes importés : on garde les retours à la ligne */
+.tabs__panel { white-space: pre-line; }

@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { api } from '../api'
+import type { Product as ProductT } from '../db/types'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Crumbs from '../components/Crumbs'
@@ -36,7 +38,16 @@ function NotFoundProduct() {
 
 function ProductView({ productId }: { productId: number }) {
   const db = useDb()
-  const product = db.products.find((p) => p.id === productId)!
+  const base = db.products.find((p) => p.id === productId)!
+  // Le catalogue ne contient qu'une liste allégée : la fiche complète (textes, galerie) est chargée à l'ouverture
+  const [full, setFull] = useState<ProductT | null>(null)
+  useEffect(() => {
+    let ok = true
+    setFull(null)
+    api<{ product: ProductT }>('GET', `/api/products/${productId}`).then((r) => { if (ok) setFull(r.product) }).catch(() => undefined)
+    return () => { ok = false }
+  }, [productId])
+  const product = full ?? base
   const { t, i18n } = useTranslation()
   const { tr, lang } = useLang()
   const money = useMoney()
@@ -171,7 +182,7 @@ function ProductView({ productId }: { productId: number }) {
               <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'is-on' : ''} onClick={() => setTab(k)}>{t(`product.${k}`)}</button>
             ))}
           </div>
-          <p className="tabs__panel" role="tabpanel">{tab === 'description' ? tr(product.desc) || t('product.descText') : tab === 'howTo' ? tr(product.howTo) || t('product.howToText') : t('product.detailsText')}</p>
+          <p className="tabs__panel" role="tabpanel">{tab === 'description' ? tr(product.desc) || t('product.descText') : tab === 'howTo' ? tr(product.howTo) || t('product.howToText') : (product.details ? tr(product.details) : '') || t('product.detailsText')}</p>
         </div>
       </div>
 
