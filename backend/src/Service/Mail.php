@@ -51,22 +51,27 @@ final class Mail
         $c = $this->cfg->full();
         if (!$c['enabled'] || $c['host'] === '' || $c['fromEmail'] === '') return $this->log($to, $subject, $type, false, 'SMTP non configuré');
         if (!filter_var($to, FILTER_VALIDATE_EMAIL)) return $this->log($to, $subject, $type, false, 'Adresse destinataire invalide');
-        try {
-            $auth = $c['username'] !== '' ? rawurlencode($c['username']) . ':' . rawurlencode($c['password']) . '@' : '';
-            $dsn = ($c['encryption'] === 'ssl' ? 'smtps' : 'smtp') . '://' . $auth . $c['host'] . ':' . $c['port'] . ($c['encryption'] === 'none' ? '?auto_tls=false' : '');
-            $old = ini_set('default_socket_timeout', '12');
-            $mail = (new Email())
-                ->from(new Address($c['fromEmail'], $c['fromName'] ?: 'BAÏA BEAUTY'))
-                ->to($to)->subject($subject)->html($html)
-                ->text(trim(html_entity_decode(strip_tags(preg_replace('#<(br|/p|/h1|/tr)>#i', "\n", $html) ?? $html), ENT_QUOTES, 'UTF-8')));
-            $reply = $replyTo ?: $c['replyTo'];
-            if ($reply && filter_var($reply, FILTER_VALIDATE_EMAIL)) $mail->replyTo($reply);
-            (new Mailer(Transport::fromDsn($dsn)))->send($mail);
-            if ($old !== false) ini_set('default_socket_timeout', (string) $old);
-            return $this->log($to, $subject, $type, true, null);
-        } catch (\Throwable $e) {
-            $msg = preg_replace('#//[^@\s]*@#', '//***@', $e->getMessage()) ?? 'Erreur SMTP';
-            return $this->log($to, $subject, $type, false, mb_substr($msg, 0, 280));
+        // Jusqu'à 3 essais : si le fournisseur limite le débit (« too many emails per second »…), on patiente 1 s puis 2 s avant de réessayer.
+        for ($attempt = 1; ; $attempt++) {
+            try {
+                $auth = $c['username'] !== '' ? rawurlencode($c['username']) . ':' . rawurlencode($c['password']) . '@' : '';
+                $dsn = ($c['encryption'] === 'ssl' ? 'smtps' : 'smtp') . '://' . $auth . $c['host'] . ':' . $c['port'] . ($c['encryption'] === 'none' ? '?auto_tls=false' : '');
+                $old = ini_set('default_socket_timeout', '12');
+                $mail = (new Email())
+                    ->from(new Address($c['fromEmail'], $c['fromName'] ?: 'BAÏA BEAUTY'))
+                    ->to($to)->subject($subject)->html($html)
+                    ->text(trim(html_entity_decode(strip_tags(preg_replace('#<(br|/p|/h1|/tr)>#i', "\n", $html) ?? $html), ENT_QUOTES, 'UTF-8')));
+                $reply = $replyTo ?: $c['replyTo'];
+                if ($reply && filter_var($reply, FILTER_VALIDATE_EMAIL)) $mail->replyTo($reply);
+                (new Mailer(Transport::fromDsn($dsn)))->send($mail);
+                if ($old !== false) ini_set('default_socket_timeout', (string) $old);
+                return $this->log($to, $subject, $type, true, null);
+            } catch (\Throwable $e) {
+                if (isset($old) && $old !== false) ini_set('default_socket_timeout', (string) $old);
+                if ($attempt < 3 && preg_match('/too many|rate.?limit|throttl|try again|temporar/i', $e->getMessage())) { sleep($attempt); continue; }
+                $msg = preg_replace('#//[^@\s]*@#', '//***@', $e->getMessage()) ?? 'Erreur SMTP';
+                return $this->log($to, $subject, $type, false, mb_substr($msg, 0, 280));
+            }
         }
     }
 
