@@ -26,3 +26,6 @@ Copie de *.xlsx
 TOM.csv
 __pycache__/
 *.pyc
+deploy/obf-cache.json
+deploy/obf-images.sql
+deploy/render/mailtrap.env

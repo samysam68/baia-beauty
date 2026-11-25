@@ -111,6 +111,11 @@ function ProductView({ productId }: { productId: number }) {
             ))}
             {product.video && <button type="button" className={`pdp__vid${media === 'video' ? ' is-on' : ''}`} onClick={() => setMedia('video')} aria-label={t('product.video')}><img src={product.img} alt="" /><span aria-hidden="true">▶</span></button>}
           </div>
+          {product.img.includes('openbeautyfacts.org') && (
+            <p className="muted" style={{ fontSize: 'var(--fs-xs)', marginTop: 'var(--space-2)' }}>
+              Photo : <a href={`https://world.openbeautyfacts.org/product/${product.sku}`} target="_blank" rel="noreferrer noopener">Open Beauty Facts</a> (licence CC BY-SA)
+            </p>
+          )}
         </div>
 
         {/* Infos */}
