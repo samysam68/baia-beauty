@@ -32,13 +32,13 @@ final class AdminController extends BaseApi
 
     private const READ = [
         'products' => self::ALL, 'categories' => self::ALL, 'subcategories' => self::ALL, 'brands' => self::ALL, 'samples' => self::ALL, 'shipping' => self::ALL, 'shippingRates' => self::ALL, 'promos' => self::ALL,
-        'heroSlides' => self::STAFF, 'posts' => self::STAFF, 'social' => self::STAFF, 'subscribers' => self::STAFF, 'pages' => self::STAFF, 'faqs' => self::STAFF, 'team' => self::STAFF, 'messages' => self::STAFF,
+        'heroSlides' => self::STAFF, 'posts' => self::STAFF, 'social' => self::STAFF, 'brandNews' => self::STAFF, 'subscribers' => self::STAFF, 'pages' => self::STAFF, 'faqs' => self::STAFF, 'team' => self::STAFF, 'messages' => self::STAFF,
     ];
     private const WRITE = [
         'products' => self::STAFF, 'categories' => self::STAFF, 'subcategories' => self::STAFF, 'brands' => self::STAFF, 'samples' => self::STAFF, 'shipping' => self::STAFF, 'shippingRates' => self::STAFF, 'promos' => self::STAFF,
-        'heroSlides' => self::STAFF, 'posts' => self::STAFF, 'social' => self::STAFF, 'subscribers' => self::STAFF, 'pages' => self::STAFF, 'faqs' => self::STAFF, 'team' => self::STAFF, 'messages' => self::STAFF, 'adminUsers' => self::SUPER,
+        'heroSlides' => self::STAFF, 'posts' => self::STAFF, 'social' => self::STAFF, 'brandNews' => self::STAFF, 'subscribers' => self::STAFF, 'pages' => self::STAFF, 'faqs' => self::STAFF, 'team' => self::STAFF, 'messages' => self::STAFF, 'adminUsers' => self::SUPER,
     ];
-    private const COLL = 'products|categories|subcategories|brands|samples|heroSlides|posts|social|promos|shipping|shippingRates|pages|faqs|team|messages|subscribers|adminUsers';
+    private const COLL = 'products|categories|subcategories|brands|samples|heroSlides|posts|social|brandNews|promos|shipping|shippingRates|pages|faqs|team|messages|subscribers|adminUsers';
 
     public function __construct(
         private Accounts $accounts, private Collections $cols, private Products $products, private Orders $orders, private Settings $settings,

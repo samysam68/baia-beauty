@@ -260,3 +260,14 @@ html.no-anim .pixelveil { display: none !important; }
 /* Recherche : la loupe respire à la prise de focus */
 .search svg { transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .search:focus-within svg { transform: scale(1.15); }
+
+/* ---------- QR code unique des réseaux sociaux (page Contact, pied de page) ---------- */
+.sqr { display: inline-grid; justify-items: center; gap: 0.4rem; margin-top: var(--space-4); text-align: center; }
+.sqr__box { display: block; padding: 8px; border: 1px solid var(--border); border-radius: 14px; background: #fff; transition: border-color 0.3s, transform 0.3s; }
+.sqr:hover .sqr__box { border-color: var(--gold); transform: translateY(-2px); }
+.sqr__box img { display: block; width: 150px; height: auto; image-rendering: pixelated; }
+.sqr__ph { display: block; width: 150px; aspect-ratio: 1; background: var(--bg-soft); border-radius: 6px; }
+.sqr__hint { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); }
+.sqr__nets { font-size: var(--fs-xs); color: var(--text-muted); }
+.sqr--footer { margin-top: var(--space-2); justify-items: start; text-align: start; }
+.sqr--footer .sqr__box img, .sqr--footer .sqr__ph { width: 112px; }

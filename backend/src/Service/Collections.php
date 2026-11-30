@@ -65,6 +65,17 @@ final class Collections
                 'date' => ['t' => 'dt', 'c' => 'published_at', 'req' => 1],
                 'published' => ['t' => 'bool', 'c' => 'is_published', 'default' => 1],
             ]],
+            // Actualité des marques (accueil) : visuel + marque (facultative) + titre + texte + lien
+            'brandNews' => ['table' => 'brand_news', 'order' => 'sort_order, id', 'section' => 'marketing', 'label' => 'Actualité', 'fields' => [
+                'brandId' => ['t' => 'int', 'c' => 'brand_id', 'min' => 1, 'null' => 1, 'fk' => 'brands', 'fkMsg' => 'Marque introuvable'],
+                'img' => ['t' => 'img', 'c' => 'image', 'req' => 1],
+                'logo' => ['t' => 'img', 'c' => 'logo'],
+                'title' => $l3('title'), // vide = nom de la marque liée
+                'text' => $l3('text'),
+                'link' => ['t' => 'link', 'c' => 'link', 'max' => 255],
+                'order' => ['t' => 'int', 'c' => 'sort_order', 'min' => 0, 'default' => 99],
+                'active' => ['t' => 'bool', 'c' => 'is_active', 'default' => 1],
+            ]],
             'social' => ['table' => 'social_posts', 'order' => 'sort_order, id', 'section' => 'marketing', 'label' => 'Publication', 'fields' => [
                 'platform' => ['t' => 'enum', 'c' => 'platform', 'vals' => ['instagram', 'tiktok'], 'req' => 1],
                 'handle' => ['t' => 'str', 'c' => 'handle', 'req' => 1, 'max' => 100],
@@ -250,7 +261,7 @@ final class Collections
                     break;
             }
             if (!empty($f['fk']) && isset($cols[$f['c']]) && !isset($err[$k]) && !$this->db->fetchOne("SELECT id FROM {$f['fk']} WHERE id = ?", [$cols[$f['c']]])) {
-                $err[$k] = 'Catégorie introuvable';
+                $err[$k] = $f['fkMsg'] ?? 'Catégorie introuvable';
             }
             if (!empty($f['unique']) && isset($cols[$f['c']]) && !isset($err[$k])) {
                 $n = $this->db->fetchOne("SELECT COUNT(*) FROM {$def['table']} WHERE {$f['c']} = ? AND id <> ?", [$cols[$f['c']], $id ?? 0]);

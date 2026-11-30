@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import type { Product as ProductT } from '../db/types'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Crumbs from '../components/Crumbs'
 import Icon from '../components/Icon'
@@ -14,6 +14,7 @@ import ProductReviews from '../components/ProductReviews'
 import { seoFor, useSeo } from '../seo'
 import { trackEvent } from '../track'
 import { lineUnitPrice } from '../db/logic'
+import { baseName, collapseGroups, kindOf, siblingsOf, variantLabel } from '../db/variants'
 import { useDb } from '../db/store'
 import './Product.css'
 
@@ -55,6 +56,14 @@ function ProductView({ productId }: { productId: number }) {
   const { wishlist, toggleWish } = useStore()
   const brand = db.brands.find((b) => b.id === product.brandId)
   const category = db.categories.find((c) => c.key === product.cat)
+  // Variantes (formats d'un parfum, teintes d'un maquillage) : chaque variante est un produit ; on passe de l'une à l'autre sans remonter en haut de page
+  const navigate = useNavigate()
+  const sibs = siblingsOf(base, db.products)
+  const multi = sibs.length > 1
+  const vkind = kindOf(sibs)
+  const vIndex = Math.max(0, sibs.findIndex((s) => s.id === productId))
+  const pickVariant = (id: number) => { if (id !== productId) navigate(`/p/${id}`, { replace: true, state: { keepScroll: true } }) }
+  const title = multi ? baseName(product.name) : product.name
 
   const [shade, setShade] = useState(product.shades?.[0]?.name)
   const [size, setSize] = useState(product.sizes?.[0]?.label)
@@ -90,8 +99,9 @@ function ProductView({ productId }: { productId: number }) {
   d.setDate(d.getDate() + (db.shipping.find((z) => z.country === 'DZ' && z.active)?.daysMax ?? 3))
   const delivery = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-DZ-u-nu-latn' : i18n.language, { weekday: 'long', day: 'numeric', month: 'long' }).format(d)
 
-  const routine = db.products.filter((p) => p.active && p.cat === product.cat && p.id !== product.id).slice(0, 4)
-  const similar = db.products.filter((p) => p.active && p.id !== product.id && !routine.includes(p)).slice(0, 4)
+  const other = (p: ProductT) => p.active && p.id !== product.id && (!product.group || p.group !== product.group)
+  const routine = collapseGroups(db.products.filter((p) => other(p) && p.cat === product.cat)).slice(0, 4)
+  const similar = collapseGroups(db.products.filter((p) => other(p) && !routine.includes(p))).slice(0, 4)
 
   const onAdd = () => {
     add(product.id, { shade, size, qty })
@@ -101,7 +111,7 @@ function ProductView({ productId }: { productId: number }) {
 
   return (
     <div className="container page">
-      <Crumbs items={[{ label: t('shop.title'), to: '/shop' }, ...(category ? [{ label: tr(category.name), to: `/c/${category.key}` }] : []), { label: product.name }]} />
+      <Crumbs items={[{ label: t('shop.title'), to: '/shop' }, ...(category ? [{ label: tr(category.name), to: `/c/${category.key}` }] : []), { label: title }]} />
 
       <div className="pdp">
         {/* Visuels */}
@@ -125,12 +135,44 @@ function ProductView({ productId }: { productId: number }) {
         {/* Infos */}
         <div className="pdp__info">
           <Link to={`/b/${product.brandId}`} className="eyebrow">{brand?.name}</Link>
-          <h1 className="pdp__title">{product.name}</h1>
+          <h1 className="pdp__title">{title}</h1>
           <a href="#reviews" className="pdp__rating"><Stars value={product.rating} count={product.reviews} /></a>
 
           <p className="pdp__price">
             {money(unitPrice)} {product.oldPrice && <s>{money(product.oldPrice)}</s>}
           </p>
+
+          {/* Formats du même produit (ex. 50 / 100 / 200 ml) : choix direct sur la fiche */}
+          {multi && vkind === 'format' && (
+            <div className="pdp__opt">
+              <p className="pdp__label">{t('product.format')} : <strong>{variantLabel(product, vIndex)}</strong></p>
+              <div className="vformats" role="radiogroup" aria-label={t('product.format')}>
+                {sibs.map((s, i) => (
+                  <button type="button" key={s.id} role="radio" aria-checked={s.id === productId} onClick={() => pickVariant(s.id)}
+                    className={`vformat${s.id === productId ? ' is-on' : ''}${s.stock === 0 ? ' is-out' : ''}`}>
+                    <span className="vformat__radio" aria-hidden="true" />
+                    <span className="vformat__label">{variantLabel(s, i)}{s.stock === 0 && <small>{t('product.outOfStock')}</small>}</span>
+                    <span className="vformat__price">{s.oldPrice && <s>{money(s.oldPrice)}</s>}{money(s.price)}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Teintes du même produit (rouge à lèvres, fond de teint…) : pastilles photo, ou couleur si elle est saisie */}
+          {multi && vkind === 'shade' && (
+            <div className="pdp__opt">
+              <p className="pdp__label">{t('product.chooseShade')} : <strong>{variantLabel(product, vIndex)}</strong> <span className="vshades__count">({t('product.nShades', { count: sibs.length })})</span></p>
+              <div className="vshades" role="radiogroup" aria-label={t('product.chooseShade')}>
+                {sibs.map((s, i) => (
+                  <button type="button" key={s.id} role="radio" aria-checked={s.id === productId} title={variantLabel(s, i)} aria-label={variantLabel(s, i)} onClick={() => pickVariant(s.id)}
+                    className={`vshade${s.id === productId ? ' is-on' : ''}${s.stock === 0 ? ' is-out' : ''}`} style={s.vcolor ? { background: s.vcolor } : undefined}>
+                    {!s.vcolor && <img src={s.img} alt="" loading="lazy" />}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {product.shades.length > 0 && (
             <div className="pdp__opt">

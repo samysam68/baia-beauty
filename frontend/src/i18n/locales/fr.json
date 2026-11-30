@@ -35,6 +35,9 @@
     "menu": "Menu"
   },
   "home": {
+    "newsTitle": "L'actualité des marques",
+    "kickerBrandNews": "Actualités",
+    "newsMore": "Découvrir",
     "brandArt": "Maison de beauté · Algérie & Tunisie",
     "flipHint": "Découvrir",
     "kickerCats": "Explorer",
@@ -125,7 +128,11 @@
     "reviewTitle": "Titre de l'avis (optionnel)",
     "reviewText": "Votre avis",
     "sendReview": "Envoyer mon avis",
-    "noReviews": "Aucun avis pour le moment. Soyez la première à donner le vôtre !"
+    "noReviews": "Aucun avis pour le moment. Soyez la première à donner le vôtre !",
+    "format": "Format",
+    "nFormats": "{{count}} formats",
+    "nShades": "{{count}} teintes",
+    "chooseShade": "Teinte"
   },
   "shop": {
     "more": "Voir plus ({{n}} produits restants)",
@@ -365,7 +372,8 @@
     "sent": "Merci ! Votre message a bien été envoyé, nous vous répondrons très vite.",
     "infoTitle": "Nos coordonnées",
     "error": "Envoi impossible, vérifiez les champs.",
-    "follow": "Suivez-nous"
+    "follow": "Suivez-nous",
+    "scan": "Scannez pour nous suivre"
   },
   "faq": {
     "title": "Questions fréquentes",
@@ -377,8 +385,62 @@
   },
   "team": {
     "title": "Notre équipe",
-    "sub": "Les passionnées et passionnés de beauté derrière BAÏA BEAUTY.",
+    "sub": "Des passionnés et des personnes qui seront à votre service et à l’écoute. Venez nous rencontrer et échanger avec nous sur les différents réseaux sociaux.",
     "empty": "",
     "see": "Voir toute l’équipe"
+  },
+  "social": {
+    "title": "Suivez-nous",
+    "sub": "Retrouvez BAÏA BEAUTY sur nos réseaux sociaux.",
+    "qrAlt": "QR code : nos réseaux sociaux"
+  },
+  "maison": {
+    "seoTitle": "La Maison BAÏA",
+    "nav": "La Maison",
+    "kicker": "La Maison BAÏA",
+    "heroTitle": "Baia, bien plus que la beauté.",
+    "heroSub": "Une passion. Des racines. Une vision.",
+    "ctaShop": "Découvrir la boutique",
+    "ctaContact": "Nous contacter",
+    "storyKicker": "Notre histoire",
+    "storyTitle": "Une aventure humaine et culturelle, au cœur de la beauté arabo-méditerranéenne.",
+    "story1": "Née d’une passion profonde pour la beauté et la cosmétique, Baia est le fruit de plusieurs années d’expérience au sein de maisons et d’entreprises reconnues de l’univers de la beauté. Un parcours qui nous a permis de construire une conviction : la beauté doit être accessible, authentique et porteuse de sens.",
+    "story2": "Baia célèbre une beauté plurielle, singulière et intemporelle, à la croisée de l’héritage et de la modernité. Derrière chaque marque, chaque produit et chaque service que nous sélectionnons, il y a une réflexion, des échanges, des découvertes et une exigence.",
+    "pillarsKicker": "Nos valeurs",
+    "pillarsTitle": "Ce qui nous guide",
+    "p_authenticity": "Authenticité",
+    "p_authenticity_t": "Des marques officielles et des produits 100 % authentiques, sélectionnés avec exigence.",
+    "p_modernity": "Modernité",
+    "p_modernity_t": "Une beauté libre et audacieuse, qui révèle les singularités sans imposer de standards.",
+    "p_transmission": "Transmission",
+    "p_transmission_t": "Raconter des histoires, partager des savoirs et valoriser nos héritages.",
+    "p_closeness": "Proximité",
+    "p_closeness_t": "Une amie, une cousine, une sœur : des conseils sincères, à votre écoute.",
+    "figBrands": "Marques officielles",
+    "figProducts": "Produits",
+    "figWilayas": "Wilayas livrées",
+    "figGovs": "Gouvernorats en Tunisie",
+    "offerKicker": "Notre offre",
+    "offerTitle": "Deux façons de vivre BAÏA",
+    "o_shop": "La boutique en ligne",
+    "o_shop_tags": "Parfums · Soins · Maquillage",
+    "o_shop_t": "Les plus grandes maisons de beauté, livrées chez vous partout en Algérie et en Tunisie, avec paiement à la livraison.",
+    "o_advice": "Le conseil beauté",
+    "o_advice_tags": "Expertise · Écoute · Accompagnement",
+    "o_advice_t": "Une teinte à trouver, une routine à construire ? Notre équipe d’experts vous répond et vous accompagne.",
+    "brandsKicker": "Nos maisons",
+    "brandsTitle": "{{count}} marques de prestige, sélectionnées pour vous",
+    "brandsAll": "Voir toutes les marques",
+    "coverKicker": "Notre réseau",
+    "coverTitle": "Partout en Algérie et en Tunisie",
+    "coverText": "Où que vous soyez, BAÏA vous livre à domicile ou en point relais, avec une estimation de livraison claire et un paiement à réception.",
+    "zone_dz": "Algérie",
+    "zone_dz_t": "{{count}} wilayas livrées, à domicile ou au bureau",
+    "zone_tn": "Tunisie",
+    "zone_tn_t": "{{count}} gouvernorats livrés",
+    "zone_cod": "Paiement à la livraison",
+    "zone_cod_t": "Vous ne payez qu’à la réception de votre colis.",
+    "contactKicker": "Restons en contact",
+    "contactTitle": "Venez nous rencontrer et échanger avec nous."
   }
 }

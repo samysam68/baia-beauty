@@ -127,3 +127,10 @@
 .stars__count {
   color: var(--text-muted);
 }
+
+/* Variantes (formats / teintes) regroupées sur la carte */
+.pcard__variants {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}

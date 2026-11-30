@@ -266,6 +266,24 @@ html[dir='rtl'] .brandart__tag { letter-spacing: 0.04em; }
 .home .picks .pcard__quick { inset-inline: 12px; bottom: 12px; background: var(--ivory); color: var(--navy); font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; }
 .home .picks .pcard__wish { background: rgb(251 248 243 / 92%); }
 
+/* ---------- Actualité des marques : visuel carré + bandeau bleu nuit ---------- */
+.bnews { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.75rem, 1.6vw, 1.25rem); }
+.bnews__card { display: grid; grid-template-rows: auto 1fr; height: 100%; overflow: hidden; border-radius: 18px; background: var(--navy); color: var(--ivory); }
+.bnews__pic { position: relative; display: block; overflow: hidden; background: var(--bg-soft); }
+.bnews__pic img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.bnews__card:hover .bnews__pic img { transform: scale(1.06); }
+.bnews__logo { position: absolute; bottom: 14px; inset-inline-start: 14px; display: grid; place-items: center; width: 64px; height: 64px; padding: 8px; background: #fff; }
+.bnews__logo img { max-width: 100%; max-height: 100%; aspect-ratio: auto; object-fit: contain; transform: none !important; }
+.bnews__body { display: grid; align-content: start; gap: 0.5rem; padding: 1.1rem 1.25rem 1.35rem; }
+.bnews__title { font-family: var(--font-display-home); font-size: 1.45rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.1; }
+.bnews__text { font-size: var(--fs-sm); line-height: 1.6; color: rgb(251 248 243 / 80%); }
+.bnews__more { display: inline-flex; gap: 0.4rem; margin-top: 0.3rem; font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light); }
+.bnews__more span { transition: transform 0.35s; }
+.bnews__card:hover .bnews__more span { transform: translateX(5px); }
+html[dir='rtl'] .bnews__more span { transform: scaleX(-1); }
+@media (max-width: 900px) { .bnews { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .bnews { grid-template-columns: 1fr; } }
+
 /* ---------- Marque du mois : visuel cinématique ---------- */
 .brand-month__wrap { border-radius: 28px; overflow: hidden; }
 .brand-month {

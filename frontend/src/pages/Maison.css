@@ -1,0 +1,101 @@
+/* =====================================================================
+   « La Maison BAÏA » — page de présentation (réutilise le langage visuel de l'accueil :
+   serif Cormorant, intitulés dorés, bleu nuit, ivoire ; voir Home.css pour .kicker, .hhead__clip, .hlink…)
+   ===================================================================== */
+
+/* Boutons de la page */
+.mbtn { padding: 1rem 2rem; font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.mbtn--light { background: var(--ivory); color: var(--navy); }
+.mbtn--light:hover { background: var(--gold); opacity: 1; }
+.mbtn--ghost { border: 1px solid rgb(251 248 243 / 55%); color: var(--ivory); }
+.mbtn--ghost:hover { background: var(--ivory); color: var(--navy); opacity: 1; }
+.mbtn--gold { background: var(--gold); color: var(--navy); }
+.mbtn--gold:hover { background: var(--gold-pale); opacity: 1; }
+
+/* 1. Accroche plein écran */
+.mhero { position: relative; display: grid; min-height: clamp(520px, 78vh, 820px); overflow: hidden; background: var(--navy); color: var(--ivory); isolation: isolate; }
+.mhero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; animation: baia-kenburns 24s ease-in-out infinite; }
+.mhero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(13 25 42 / 82%) 0%, rgb(13 25 42 / 50%) 50%, rgb(13 25 42 / 20%) 100%), linear-gradient(0deg, rgb(13 25 42 / 55%), transparent 50%); }
+.mhero__content { display: grid; align-content: center; justify-items: start; gap: var(--space-4); padding-block: var(--space-16); }
+.mhero__rule { width: 64px; height: 1px; background: var(--gold); }
+.mhero__title { font-family: var(--font-display-home); font-weight: 500; font-size: clamp(2.8rem, 6.8vw, 6rem); line-height: 0.98; max-width: 13ch; }
+.mhero__sub { max-width: 46ch; font-family: var(--font-display-home); font-style: italic; font-size: clamp(1.25rem, 2vw, 1.7rem); color: var(--gold-light); }
+html[dir='rtl'] .mhero__sub { font-style: normal; }
+.mhero__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+
+/* 2. Manifeste */
+.mmanifest__title { font-family: var(--font-display-home); font-weight: 500; font-size: clamp(2rem, 4.2vw, 3.6rem); line-height: 1.08; max-width: 22ch; }
+.mmanifest__cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); margin-top: var(--space-8); }
+.mmanifest__cols p { font-size: 1.05rem; line-height: 1.85; color: var(--text-muted); }
+.mmanifest__cols p:first-child::first-letter { float: inline-start; margin: 0.08em 0.12em 0 0; font-family: var(--font-display-home); font-size: 3.6em; line-height: 0.8; color: var(--gold); }
+
+/* 3. Piliers */
+.mpillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 2vw, 1.5rem); margin-top: var(--space-8); }
+.mpillar { position: relative; display: grid; align-content: start; gap: var(--space-3); padding: var(--space-8) var(--space-6); border: 1px solid var(--border); border-radius: 22px; background: var(--bg); transition: border-color 0.4s, transform 0.4s; }
+.mpillar:hover { border-color: var(--gold); transform: translateY(-4px); }
+.mpillar__num { font-family: var(--font-display-home); font-size: 2.6rem; line-height: 1; color: var(--gold); }
+.mpillar h3 { font-family: var(--font-display-home); font-weight: 500; font-size: 1.6rem; }
+.mpillar p { font-size: var(--fs-sm); line-height: 1.7; color: var(--text-muted); }
+
+/* 4. Chiffres */
+.mfigures { margin-top: clamp(4rem, 8vw, 7rem); background: var(--navy); color: var(--ivory); }
+.mfigures__row { display: grid; grid-template-columns: repeat(4, 1fr); }
+.mfigure { display: grid; justify-items: center; gap: 0.4rem; padding: clamp(2rem, 5vw, 3.5rem) var(--space-4); text-align: center; }
+.mfigure + .mfigure { border-inline-start: 1px solid rgb(251 248 243 / 14%); }
+.mfigure strong { font-family: var(--font-display-home); font-weight: 500; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1; color: var(--gold-light); }
+.mfigure span { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(251 248 243 / 78%); }
+
+/* 5. Offre en deux volets */
+.moffer { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2vw, 1.5rem); margin-top: var(--space-8); }
+.moffer__card { position: relative; display: grid; min-height: clamp(360px, 40vw, 480px); overflow: hidden; border-radius: 26px; background: var(--navy); color: var(--ivory); isolation: isolate; }
+.moffer__card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.moffer__card:hover img { transform: scale(1.06); }
+.moffer__card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(13 25 42 / 88%) 0%, rgb(13 25 42 / 35%) 55%, rgb(13 25 42 / 10%) 100%); }
+.moffer__body { display: grid; align-content: end; gap: 0.6rem; padding: clamp(1.5rem, 3vw, 2.5rem); }
+.moffer__tags { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); }
+.moffer__title { font-family: var(--font-display-home); font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.05; }
+.moffer__text { max-width: 46ch; font-size: var(--fs-sm); line-height: 1.7; color: rgb(251 248 243 / 80%); }
+
+/* 6. Mur de marques */
+.mbrands .marquee { margin-top: var(--space-6); }
+.mbrands__more { margin-top: var(--space-6); }
+
+/* 7. Équipe : même rythme que les autres sections */
+.mteam .teamsec { margin-top: clamp(4rem, 8vw, 7rem); }
+
+/* 8. Couverture */
+.mcover { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.mcover__text { display: grid; gap: var(--space-4); }
+.mcover__lead { font-size: 1.05rem; line-height: 1.8; color: var(--text-muted); }
+.mcover__zones { display: grid; gap: var(--space-3); }
+.mzone { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-6); border: 1px solid var(--border); border-radius: 20px; background: var(--bg-soft); }
+.mzone__flag { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--gold); font-family: var(--font-display-home); font-size: 1.1rem; font-weight: 600; letter-spacing: 0.06em; color: var(--navy); }
+.mzone strong { display: block; font-family: var(--font-display-home); font-weight: 500; font-size: 1.5rem; }
+.mzone small { font-size: var(--fs-sm); color: var(--text-muted); }
+.mzone--note { background: var(--bg); }
+
+/* 9. Contact */
+.mcontact { position: relative; display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); overflow: hidden; isolation: isolate; padding: clamp(2.5rem, 6vw, 4.5rem); border-radius: 28px; background: var(--navy); color: var(--ivory); }
+.mcontact__text { display: grid; gap: var(--space-4); justify-items: start; }
+.mcontact h2 { font-family: var(--font-display-home); font-weight: 500; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; }
+.mcontact ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; font-size: 1.05rem; }
+.mcontact a:hover { color: var(--gold-light); }
+.mcontact__qr { justify-self: center; }
+.mcontact .sqr { margin-top: 0; }
+.mcontact .sqr__hint { color: var(--ivory); }
+.mcontact .sqr__nets { color: rgb(251 248 243 / 70%); }
+
+@media (max-width: 1000px) {
+  .mpillars { grid-template-columns: repeat(2, 1fr); }
+  .mfigures__row { grid-template-columns: repeat(2, 1fr); }
+  .mfigure:nth-child(3) { border-inline-start: 0; }
+  .mfigure:nth-child(n + 3) { border-top: 1px solid rgb(251 248 243 / 14%); }
+}
+@media (max-width: 760px) {
+  .mmanifest__cols, .moffer, .mcover, .mcontact { grid-template-columns: 1fr; }
+  .mcontact__qr { justify-self: start; }
+}
+@media (max-width: 520px) {
+  .mpillars { grid-template-columns: 1fr; }
+}
+html.no-anim .mhero__img { animation: none; }

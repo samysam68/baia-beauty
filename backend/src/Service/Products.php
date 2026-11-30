@@ -17,7 +17,7 @@ final class Products
         if ($publicOnly) $where[] = 'p.is_active = 1';
         if ($onlyId !== null) { $where[] = 'p.id = ?'; $params[] = $onlyId; }
         $cols = $light
-            ? 'p.id, p.brand_id, p.category_id, p.subcategory_id, p.sku, p.name, p.price, p.old_price, p.price_eur, p.stock, p.badge, p.is_new, p.is_active, p.rating_avg, p.reviews_count, p.views_count, p.sold_count, p.created_at, (LENGTH(TRIM(IFNULL(p.description_fr, \'\'))) > 0) AS has_desc, NULL AS description_fr, NULL AS description_en, NULL AS description_ar, NULL AS how_to_fr, NULL AS how_to_en, NULL AS how_to_ar, NULL AS details_fr, NULL AS details_en, NULL AS details_ar, NULL AS video, NULL AS meta_title, NULL AS meta_description'
+            ? 'p.id, p.brand_id, p.category_id, p.subcategory_id, p.group_code, p.variant_label, p.variant_color, p.sku, p.name, p.price, p.old_price, p.price_eur, p.stock, p.badge, p.is_new, p.is_active, p.rating_avg, p.reviews_count, p.views_count, p.sold_count, p.created_at, (LENGTH(TRIM(IFNULL(p.description_fr, \'\'))) > 0) AS has_desc, NULL AS description_fr, NULL AS description_en, NULL AS description_ar, NULL AS how_to_fr, NULL AS how_to_en, NULL AS how_to_ar, NULL AS details_fr, NULL AS details_en, NULL AS details_ar, NULL AS video, NULL AS meta_title, NULL AS meta_description'
             : 'p.*, (LENGTH(TRIM(IFNULL(p.description_fr, \'\'))) > 0) AS has_desc';
         $sql = "SELECT $cols, c.slug AS cat_key FROM products p JOIN categories c ON c.id = p.category_id"
             . ($where ? ' WHERE ' . implode(' AND ', $where) : '') . ' ORDER BY p.id';
@@ -38,7 +38,10 @@ final class Products
             foreach ($list as $im) { if ($main === null && $im['is_main']) $main = $im['url']; else $gallery[] = $im['url']; }
             if ($main === null && $gallery) $main = array_shift($gallery);
             $out[] = [
-                'id' => $id, 'brandId' => (int) $r['brand_id'], 'cat' => $r['cat_key'], 'sub' => $r['subcategory_id'] === null ? null : (int) $r['subcategory_id'], 'sku' => $r['sku'], 'name' => $r['name'],
+                'id' => $id, 'brandId' => (int) $r['brand_id'], 'cat' => $r['cat_key'], 'sub' => $r['subcategory_id'] === null ? null : (int) $r['subcategory_id'],
+                // variantes : même `group` = même produit (formats / teintes), `variant` = libellé (« 100 ml », nom de teinte), `vcolor` = pastille
+                'group' => $r['group_code'] ?: null, 'variant' => (string) ($r['variant_label'] ?? ''), 'vcolor' => (string) ($r['variant_color'] ?? ''),
+                'sku' => $r['sku'], 'name' => $r['name'],
                 'desc' => ['fr' => (string) $r['description_fr'], 'en' => (string) $r['description_en'], 'ar' => (string) $r['description_ar']],
                 'howTo' => ['fr' => (string) $r['how_to_fr'], 'en' => (string) $r['how_to_en'], 'ar' => (string) $r['how_to_ar']],
                 'details' => ['fr' => (string) $r['details_fr'], 'en' => (string) $r['details_en'], 'ar' => (string) $r['details_ar']],
@@ -109,6 +112,13 @@ final class Products
         $metaDesc = trim((string) ($in['metaDescription'] ?? ''));
         if (mb_strlen($metaTitle) > 190) $e['metaTitle'] = 'Titre SEO trop long (190 max)';
         if (mb_strlen($metaDesc) > 300) $e['metaDescription'] = 'Description SEO trop longue (300 max)';
+        // Variantes : code de groupe (même code = même produit), libellé (« 100 ml » / nom de teinte), couleur de pastille
+        $group = trim((string) ($in['group'] ?? ''));
+        $variant = trim((string) ($in['variant'] ?? ''));
+        $vcolor = trim((string) ($in['vcolor'] ?? ''));
+        if (mb_strlen($group) > 60 || ($group !== '' && !preg_match('/^[A-Za-z0-9_.\-]+$/', $group))) $e['group'] = 'Code de groupe : 60 caractères max, lettres, chiffres, - _ .';
+        if (mb_strlen($variant) > 80) $e['variant'] = 'Libellé trop long (80 max)';
+        if ($vcolor !== '' && !preg_match('/^#[0-9a-fA-F]{6}$/', $vcolor)) $e['vcolor'] = 'Couleur invalide (ex. #b4234a)';
         $badge = $in['badge'] ?? null;
         if ($badge !== null && $badge !== '' && !in_array($badge, ['new', 'bestSeller', 'sale'], true)) $e['badge'] = 'Badge invalide';
         if ($id !== null && !$this->db->fetchOne('SELECT id FROM products WHERE id = ?', [$id])) return ['entity' => null, 'errors' => ['_' => 'Produit introuvable']];
@@ -117,6 +127,7 @@ final class Products
         $l3 = fn (string $k, string $l): string => mb_substr(trim((string) (($in[$k] ?? [])[$l] ?? '')), 0, 5000);
         $cols = [
             'brand_id' => $brandId, 'category_id' => (int) $catId, 'subcategory_id' => $subId, 'sku' => $sku, 'name' => $name,
+            'group_code' => $group ?: null, 'variant_label' => $variant ?: null, 'variant_color' => $vcolor ? strtolower($vcolor) : null,
             'description_fr' => $l3('desc', 'fr'), 'description_en' => $l3('desc', 'en'), 'description_ar' => $l3('desc', 'ar'),
             'how_to_fr' => $l3('howTo', 'fr'), 'how_to_en' => $l3('howTo', 'en'), 'how_to_ar' => $l3('howTo', 'ar'),
             'details_fr' => $l3('details', 'fr'), 'details_en' => $l3('details', 'en'), 'details_ar' => $l3('details', 'ar'),

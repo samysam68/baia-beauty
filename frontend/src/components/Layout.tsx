@@ -15,6 +15,7 @@ import WelcomePopup from './WelcomePopup'
 import Logo from './Logo'
 import SearchBox from './SearchBox'
 import { pixelVeil } from './pixelVeil'
+import SocialQr from './SocialQr'
 import './Layout.css'
 
 export default function Layout() {
@@ -27,7 +28,8 @@ export default function Layout() {
   const db = useDb()
   const { home, pick } = useHome()
   const cats = db.categories.filter((c) => c.active).sort((a, b) => a.order - b.order)
-  const { pathname } = useLocation()
+  const location = useLocation()
+  const { pathname } = location
   const [toasts, setToasts] = useState<Notice[]>([])
   useEffect(() => { startPresence() }, [])
   useEffect(() => {
@@ -43,7 +45,8 @@ export default function Layout() {
   useEffect(() => { document.documentElement.classList.toggle('no-anim', !home.animations) }, [home.animations])
 
   useEffect(() => {
-    window.scrollTo(0, 0)
+    // changement de variante (format / teinte) : on reste au même endroit de la page
+    if (!(location.state as { keepScroll?: boolean } | null)?.keepScroll) window.scrollTo(0, 0)
     const m = pathname.match(/^\/p\/(\d+)/)
     trackView(pathname, m ? Number(m[1]) : undefined)
     setMenu(false)
@@ -64,7 +67,7 @@ export default function Layout() {
       {home.announce.enabled && <div className="announce">
         <span key={i18n.resolvedLanguage}>{pick(home.announce.text, t('announcement', { amount: '{amount}' })).replace('{amount}', money(db.settings.freeShippingThreshold))}</span>
         <nav className="announce__links" aria-label="BAÏA">
-          <Link to="/about">{t('nav.about')}</Link><Link to="/team">{t('nav.team')}</Link><Link to="/faq">{t('footer.faq')}</Link><Link to="/contact">{t('nav.contact')}</Link>
+          <Link to="/maison">{t('maison.nav')}</Link><Link to="/about">{t('nav.about')}</Link><Link to="/team">{t('nav.team')}</Link><Link to="/faq">{t('footer.faq')}</Link><Link to="/contact">{t('nav.contact')}</Link>
         </nav>
       </div>}
 
@@ -112,6 +115,7 @@ export default function Layout() {
             ))}
             <NavLink to="/brands">{t('nav.brands')}</NavLink>
             <NavLink to="/editorial" className="nav__accent">{t('nav.editorial')}</NavLink>
+            <NavLink to="/maison" className="nav__info">{t('maison.nav')}</NavLink>
             <NavLink to="/about" className="nav__info">{t('nav.about')}</NavLink>
             <NavLink to="/team" className="nav__info">{t('nav.team')}</NavLink>
             <NavLink to="/contact" className="nav__info">{t('nav.contact')}</NavLink>
@@ -141,6 +145,7 @@ export default function Layout() {
           <div>
             <h4>{t('footer.company')}</h4>
             <ul>
+              <li><Link to="/maison">{t('maison.nav')}</Link></li>
               <li><Link to="/about">{t('footer.aboutUs')}</Link></li>
               <li><Link to="/team">{t('footer.team')}</Link></li>
               <li><a href="#">{t('footer.terms')}</a></li>
@@ -149,11 +154,8 @@ export default function Layout() {
           </div>
           <div>
             <h4>{t('footer.follow')}</h4>
-            <ul>
-              <li><a href={db.settings.instagram} target="_blank" rel="noreferrer">Instagram</a></li>
-              <li><a href={db.settings.tiktok} target="_blank" rel="noreferrer">TikTok</a></li>
-              <li><a href={db.settings.facebook} target="_blank" rel="noreferrer">Facebook</a></li>
-            </ul>
+            {/* un seul QR code : il ouvre la page /reseaux avec les liens Instagram, TikTok et Facebook */}
+            <SocialQr variant="footer" />
             <p className="footer__pay"><Icon name="cash" size={16} /> {pick(home.footer.pay, t('footer.pay'))}</p>
           </div>
         </div>

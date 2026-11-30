@@ -7,7 +7,7 @@ import AdminLayout from './AdminLayout'
 import { AuthProvider, RequireAuth, RequireSection } from './auth'
 import Activity from './pages/Activity'
 import HomeEditor from './pages/HomeEditor'
-import { BrandsPage, CategoriesPage, SubcategoriesPage, HeroPage, PostsPage, PromosPage, SamplesPage, ShippingPage, SocialPage } from './pages/CrudPages'
+import { BrandsPage, CategoriesPage, SubcategoriesPage, HeroPage, PostsPage, PromosPage, SamplesPage, ShippingPage, SocialPage, BrandNewsPage } from './pages/CrudPages'
 import Customers from './pages/Customers'
 import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
@@ -50,6 +50,7 @@ export default function AdminApp() {
             <Route path="home" element={<S s="marketing"><HomeEditor /></S>} />
             <Route path="hero" element={<S s="marketing"><HeroPage /></S>} />
             <Route path="posts" element={<S s="marketing"><PostsPage /></S>} />
+            <Route path="brand-news" element={<S s="marketing"><BrandNewsPage /></S>} />
             <Route path="social" element={<S s="marketing"><SocialPage /></S>} />
             <Route path="reviews" element={<S s="marketing"><Reviews /></S>} />
             <Route path="sms" element={<S s="marketing"><Sms /></S>} />

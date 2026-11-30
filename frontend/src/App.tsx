@@ -1,4 +1,6 @@
 import { AboutPage, ContactPage, FaqPage } from './pages/Content'
+import Socials from './pages/Socials'
+import Maison from './pages/Maison'
 import TeamPage from './pages/Team'
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
@@ -60,6 +62,8 @@ export default function App() {
               <Route path="contact" element={<ContactPage />} />
               <Route path="faq" element={<FaqPage />} />
               <Route path="team" element={<TeamPage />} />
+              <Route path="reseaux" element={<Socials />} />
+              <Route path="maison" element={<Maison />} />
               <Route path="*" element={<NotFound />} />
             </Route>
             <Route path="order/slip/:id" element={<OrderSlip />} />

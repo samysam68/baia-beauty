@@ -21,7 +21,7 @@ DROP VIEW  IF EXISTS v_sales_by_day, v_top_sold, v_top_viewed, v_low_stock, v_se
 DROP TABLE IF EXISTS
   funnel_events, page_views, sessions, sms_logs, activity_log, campaigns, settings, social_posts, hero_slides, editorial_posts,
   newsletter_subscribers, order_status_history, order_items, orders, cart_items, carts, shipping_zones, promo_codes,
-  samples, wishlists, reviews, product_sizes, product_shades, product_images, products, brands, subcategories, categories,
+  samples, wishlists, reviews, product_sizes, product_shades, product_images, products, brand_news, brands, subcategories, categories,
   addresses, users;
 
 -- =====================================================================
@@ -94,6 +94,25 @@ CREATE TABLE subcategories (
   CONSTRAINT fk_subcategories_category FOREIGN KEY (category_id) REFERENCES categories (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS brand_news (
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  brand_id   INT UNSIGNED NULL,
+  image      VARCHAR(255) NOT NULL,
+  logo       VARCHAR(255) NULL,
+  title_fr   VARCHAR(150) NOT NULL,
+  title_en   VARCHAR(150) NOT NULL DEFAULT '',
+  title_ar   VARCHAR(150) NOT NULL DEFAULT '',
+  text_fr    VARCHAR(500) NOT NULL DEFAULT '',
+  text_en    VARCHAR(500) NOT NULL DEFAULT '',
+  text_ar    VARCHAR(500) NOT NULL DEFAULT '',
+  link       VARCHAR(255) NULL,
+  sort_order INT          NOT NULL DEFAULT 0,
+  is_active  TINYINT(1)   NOT NULL DEFAULT 1,
+  PRIMARY KEY (id),
+  KEY idx_brand_news_brand (brand_id),
+  CONSTRAINT fk_brand_news_brand FOREIGN KEY (brand_id) REFERENCES brands (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS site_content (
   id         TINYINT UNSIGNED NOT NULL,
   data       MEDIUMTEXT NOT NULL,
@@ -121,6 +140,9 @@ CREATE TABLE products (
   brand_id        INT UNSIGNED NOT NULL,
   category_id     INT UNSIGNED NOT NULL,
   subcategory_id  INT UNSIGNED NULL,
+  group_code      VARCHAR(60)  NULL,
+  variant_label   VARCHAR(80)  NULL,
+  variant_color   CHAR(7)      NULL,
   sku             VARCHAR(60)  NOT NULL,
   slug            VARCHAR(190) NOT NULL,
   name            VARCHAR(190) NOT NULL,
@@ -150,6 +172,7 @@ CREATE TABLE products (
   KEY idx_products_brand    (brand_id),
   KEY idx_products_category (category_id),
   KEY idx_products_subcategory (subcategory_id),
+  KEY idx_products_group (group_code),
   KEY idx_products_active   (is_active, is_new),
   FULLTEXT KEY ft_products_name (name),
   CONSTRAINT fk_products_brand    FOREIGN KEY (brand_id)    REFERENCES brands (id),

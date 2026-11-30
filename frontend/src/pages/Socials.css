@@ -1,0 +1,36 @@
+/* Page « Suivez-nous » (ouverte par le QR code) : carte centrée, boutons pleine largeur, pensée pour le téléphone */
+.socials { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: 62vh; padding-block: var(--space-12); }
+.socials__card {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  width: min(100%, 440px);
+  padding: clamp(2rem, 6vw, 3rem) clamp(1.25rem, 5vw, 2.5rem);
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--bg-elevated);
+}
+.socials__rule { width: 56px; height: 1px; background: var(--gold); }
+.socials__title { font-family: var(--font-display); font-weight: 500; font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1.05; }
+html[dir='rtl'] .socials__title { font-family: var(--font-ar); }
+.socials__sub { color: var(--text-muted); }
+.socials__list { display: grid; gap: var(--space-3); width: 100%; margin-top: var(--space-2); }
+.socials__btn {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: start;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s;
+}
+.socials__btn i { font-style: normal; color: var(--gold); transition: transform 0.3s; }
+.socials__btn:hover { background: var(--navy); color: var(--ivory); border-color: var(--navy); transform: translateY(-2px); }
+.socials__btn:hover i { transform: translateX(4px); }
+html[dir='rtl'] .socials__btn i { transform: scaleX(-1); }

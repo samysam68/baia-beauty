@@ -7,6 +7,7 @@ import ProductCard from '../components/ProductCard'
 import { useLang, useMoney } from '../hooks/useMoney'
 import { useDb } from '../db/store'
 import { matchesWords, productHaystack } from '../db/search'
+import { collapseGroups } from '../db/variants'
 import { beacon } from '../api'
 import { seoFor, useSeo } from '../seo'
 import { sessionKey, trackSession } from '../track'
@@ -67,7 +68,7 @@ export default function Shop({ mode }: { mode?: 'new' | 'search' }) {
       popular: (a, b) => b.sold - a.sold,
     }
     l = [...l].sort(by[sort])
-    return l
+    return collapseGroups(l) // formats / teintes d'un même produit = une seule carte
   }, [mode, activeCat, activeSub, brands, maxPrice, inStock, q, sort, db.products, db.brands, db.categories, db.subcategories]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Analyse des recherches : on enregistre chaque mot-clé (et le nombre de résultats) une fois qu'il est saisi

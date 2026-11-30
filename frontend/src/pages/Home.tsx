@@ -5,6 +5,7 @@ import Carousel from '../components/Carousel'
 import Icon from '../components/Icon'
 import ProductCard from '../components/ProductCard'
 import BrandsMarquee from '../components/BrandsMarquee'
+import { collapseGroups } from '../db/variants'
 import { AnimatePresence, EASE, MotionLink, Reveal, Section, curtain, kicker, line, motion, shake, tile, useHeroParallax, useMotionOk, usePress, zoom } from '../components/motion'
 import TeamSection from '../components/TeamSection'
 import { subscribe_, useDb } from '../db/store'
@@ -33,8 +34,9 @@ export default function Home() {
   const brandOfMonth = db.brands.find((b) => b.featured && b.active)
   const cats = db.categories.filter((c) => c.active).sort((a, b) => a.order - b.order)
   const flagged = db.products.filter((p) => p.active && (p.badge === 'bestSeller' || p.badge === 'sale' || p.badge === 'new'))
-  const weekPick = (flagged.length ? flagged : db.products.filter((p) => p.active)).slice(0, 4) // repli : jamais de section vide
+  const weekPick = collapseGroups(flagged.length ? flagged : db.products.filter((p) => p.active)).slice(0, 4) // repli : jamais de section vide
   const social = db.social.filter((s) => s.active)
+  const brandNews = (db.brandNews ?? []).filter((n) => n.active).sort((a, b) => a.order - b.order).slice(0, 6)
   useSeo({
     ...seoFor('home'), image: db.seo?.social.ogImage,
     jsonLd: [{ '@context': 'https://schema.org', '@type': 'Organization', name: db.settings.shopName, url: location.origin, logo: location.origin + '/brand/logo-marine.png' },
@@ -119,6 +121,49 @@ export default function Home() {
           </ul>
         </Section>
 
+        {/* Choix de la semaine : bascule 3D des visuels au survol */}
+        <Section className="container section">
+          {head(t('home.kickerPick'), pick(home.weekPickTitle, t('home.weekPick')), '/shop', t('common.viewAll'))}
+          <div className="grid4 picks">
+            {weekPick.map((p) => (
+              <Reveal key={p.id} v={tile}><ProductCard product={p} fx={ok} /></Reveal>
+            ))}
+          </div>
+        </Section>
+
+        {/* Actualité des marques : visuel carré + bandeau bleu nuit (marque, texte, lien) — gérée dans Back-office → Actualité des marques */}
+        {brandNews.length > 0 && (
+          <Section className="container section">
+            {head(t('home.kickerBrandNews'), pick(home.newsTitle, t('home.newsTitle')))}
+            <div className="bnews">
+              {brandNews.map((n) => {
+                const to = n.link || (n.brandId ? `/b/${n.brandId}` : '')
+                const name = tr(n.title) || n.title.fr || db.brands.find((b) => b.id === n.brandId)?.name || ''
+                const inner = (
+                  <>
+                    <span className="bnews__pic">
+                      <img src={n.img} alt={name} loading="lazy" />
+                      {n.logo && <span className="bnews__logo"><img src={n.logo} alt="" /></span>}
+                    </span>
+                    <span className="bnews__body">
+                      <span className="bnews__title">{name}</span>
+                      {tr(n.text) && <span className="bnews__text">{tr(n.text)}</span>}
+                      {to && <span className="bnews__more">{t('home.newsMore')} <span aria-hidden="true">→</span></span>}
+                    </span>
+                  </>
+                )
+                return (
+                  <Reveal key={n.id} v={tile} className="bnews__item">
+                    {/^https?:/i.test(to) ? <a href={to} target="_blank" rel="noreferrer" className="bnews__card">{inner}</a>
+                      : to ? <Link to={to} className="bnews__card">{inner}</Link>
+                        : <div className="bnews__card">{inner}</div>}
+                  </Reveal>
+                )
+              })}
+            </div>
+          </Section>
+        )}
+
         {/* Concept BAIA : image en rideau, texte en cascade */}
         <Section className="container section">
           <div className="concept">
@@ -149,17 +194,23 @@ export default function Home() {
           </div>
         </Section>
 
+        {/* TikTok / Instagram */}
+        {social.length > 0 && (
+          <Section className="container section">
+            {head(t('home.kickerSocial'), pick(home.socialTitle, t('home.social')))}
+            <div className="social">
+              {social.map((s, n) => (
+                <Reveal as="a" key={s.id} v={zoom} style={{ '--n': n } as CSSProperties} href={s.url} target="_blank" rel="noreferrer" className="social__item">
+                  <span className="social__pic"><img src={s.img} alt={s.handle} loading="lazy" /></span>
+                  <span className="social__cap"><Icon name={s.platform === 'tiktok' ? 'play' : 'instagram'} size={15} /> @{s.handle.replace(/^@/, '')}</span>
+                </Reveal>
+              ))}
+            </div>
+          </Section>
+        )}
+
         <TeamSection flip />
 
-        {/* Choix de la semaine : bascule 3D des visuels au survol */}
-        <Section className="container section">
-          {head(t('home.kickerPick'), pick(home.weekPickTitle, t('home.weekPick')), '/shop', t('common.viewAll'))}
-          <div className="grid4 picks">
-            {weekPick.map((p) => (
-              <Reveal key={p.id} v={tile}><ProductCard product={p} fx={ok} /></Reveal>
-            ))}
-          </div>
-        </Section>
 
         {/* Marque du mois : visuel cinématique cliquable vers la page marque */}
         {brandOfMonth && (
@@ -175,21 +226,6 @@ export default function Home() {
                 </div>
               </Link>
             </Reveal>
-          </Section>
-        )}
-
-        {/* TikTok / Instagram */}
-        {social.length > 0 && (
-          <Section className="container section">
-            {head(t('home.kickerSocial'), pick(home.socialTitle, t('home.social')))}
-            <div className="social">
-              {social.map((s, n) => (
-                <Reveal as="a" key={s.id} v={zoom} style={{ '--n': n } as CSSProperties} href={s.url} target="_blank" rel="noreferrer" className="social__item">
-                  <span className="social__pic"><img src={s.img} alt={s.handle} loading="lazy" /></span>
-                  <span className="social__cap"><Icon name={s.platform === 'tiktok' ? 'play' : 'instagram'} size={15} /> @{s.handle.replace(/^@/, '')}</span>
-                </Reveal>
-              ))}
-            </div>
           </Section>
         )}
 

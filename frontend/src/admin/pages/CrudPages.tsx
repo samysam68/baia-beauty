@@ -1,5 +1,5 @@
 import { useDb } from '../../db/store'
-import type { Brand, Category, HeroSlide, Post, Promo, Sample, ShippingRate, ShippingZone, Social, Subcategory } from '../../db/types'
+import type { Brand, Category, HeroSlide, Post, Promo, Sample, ShippingRate, ShippingZone, Social, Subcategory, BrandNews } from '../../db/types'
 import { fmtDate, fmtMoney } from '../csv'
 import Crud from '../Crud'
 import { Badge } from '../ui'
@@ -269,6 +269,49 @@ export function PostsPage() {
         { key: 'published', label: 'Publié', type: 'checkbox' },
       ]}
       defaults={() => ({ img: '', category: 'tutorial', title: { fr: '', en: '', ar: '' }, excerpt: { fr: '', en: '', ar: '' }, body: { fr: '', en: '', ar: '' }, date: new Date().toISOString().slice(0, 10), published: true })}
+    />
+  )
+}
+
+/** Actualité des marques : cartes affichées sur l'accueil, juste sous « Le choix de la semaine ». */
+export function BrandNewsPage() {
+  const db = useDb()
+  const brandName = (id: number | null) => (id ? db.brands.find((b) => b.id === id)?.name ?? '—' : '—')
+  return (
+    <Crud<BrandNews> title="Actualité des marques" sub="Cartes affichées sur l'accueil sous « Le choix de la semaine » (3 conseillées). Visuel carré conseillé : 1000 × 1000 px." coll="brandNews" noun="Actualité" newLabel="+ Nouvelle actualité"
+      nameOf={(n) => n.title.fr || brandName(n.brandId)} search={(n) => `${n.title.fr} ${brandName(n.brandId)} ${n.text.fr}`}
+      columns={[
+        { key: 'img', label: '', width: '72px', render: (n) => thumb(n.img) },
+        { key: 'title', label: 'Titre', sort: (n) => n.title.fr || brandName(n.brandId), render: (n) => <><strong>{n.title.fr || brandName(n.brandId)}</strong><small className="sub">{n.text.fr}</small></> },
+        { key: 'brand', label: 'Marque', render: (n) => brandName(n.brandId) },
+        { key: 'order', label: 'Ordre', align: 'center', sort: (n) => n.order, render: (n) => n.order },
+        { key: 'active', label: 'État', render: (n) => yesNo(n.active) },
+      ]}
+      fields={[
+        { key: 'img', label: 'Visuel (carré)', type: 'image', required: true },
+        { key: 'brandId', label: 'Marque liée', type: 'select', options: [{ value: 0, label: '— Aucune —' }, ...db.brands.filter((b) => b.active).map((b) => ({ value: b.id, label: b.name }))], hint: 'Le clic sur la carte ouvre la page de la marque (sauf si un lien est saisi)' },
+        { key: 'title', label: 'Titre affiché (vide = nom de la marque liée)', type: 'l3' },
+        { key: 'text', label: 'Texte', type: 'l3area' },
+        { key: 'link', label: 'Lien (facultatif)', type: 'text', hint: 'Ex. /b/12 ou /p/345 ou https://… — vide = page de la marque' },
+        { key: 'logo', label: 'Logo de la marque (facultatif, affiché sur le visuel)', type: 'image' },
+        { key: 'order', label: 'Ordre d’affichage', type: 'number', min: 0 },
+        { key: 'active', label: 'Visible sur le site', type: 'checkbox' },
+      ]}
+      defaults={() => ({ img: '', logo: '', brandId: 0, title: { fr: '', en: '', ar: '' }, text: { fr: '', en: '', ar: '' }, link: '', order: 99, active: true })}
+      validate={(v, _all, ed) => {
+        const nb = Number(v.brandId) || null
+        v.brandId = nb
+        // Changement de marque : le titre et le lien qui désignaient l'ancienne marque suivent la nouvelle
+        if (ed && ed.brandId !== nb) {
+          const old = brandName(ed.brandId).toLowerCase()
+          const t = (v.title ?? { fr: '', en: '', ar: '' }) as BrandNews['title']
+          const isOld = (s: string) => !s.trim() || s.trim().toLowerCase() === old
+          if (isOld(t.fr)) v.title = { fr: '', en: isOld(t.en) ? '' : t.en, ar: '' } // vide = nom de la nouvelle marque
+          if (String(v.link ?? '').trim() === `/b/${ed.brandId}`) v.link = ''
+        }
+        const l = String(v.link ?? '').trim()
+        return l && !/^(\/|https?:\/\/)/i.test(l) ? { link: 'Lien relatif (/…) ou https://…' } : {}
+      }}
     />
   )
 }

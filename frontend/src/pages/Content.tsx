@@ -6,6 +6,7 @@ import { ApiError } from '../api'
 import { sendContact, useDb } from '../db/store'
 import { useLang } from '../hooks/useMoney'
 import TeamSection from '../components/TeamSection'
+import SocialQr from '../components/SocialQr'
 import { useSeo } from '../seo'
 import './Content.css'
 
@@ -23,13 +24,16 @@ export function AboutPage() {
   const { page, title, body, shop } = useCms('about')
   useSeo({ title: `${title || t('footer.aboutUs')} | ${shop}`, description: body.slice(0, 155), noindex: !page })
   return (
-    <div className="container page cms">
+    <div className="container page cms cms--about">
       <Crumbs items={[{ label: title || t('footer.aboutUs') }]} />
       <h1 className="page__title">{title || t('footer.aboutUs')}</h1>
       <div className="cms__body">
         {page?.img && <img className="cms__img" src={page.img} alt="" />}
         {paras(body).map((p, i) => <p key={i}>{p}</p>)}
-        <Link to="/shop" className="btn btn-primary">{t('about.cta')}</Link>
+        <div className="btn-row" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <Link to="/shop" className="btn btn-primary">{t('about.cta')}</Link>
+          <Link to="/maison" className="btn chip">{t('maison.seoTitle')} →</Link>
+        </div>
       </div>
       <TeamSection showLink />
     </div>
@@ -126,6 +130,7 @@ export function ContactPage() {
           <p className="contact__social">
             <a href={s.instagram} target="_blank" rel="noreferrer">Instagram</a> · <a href={s.tiktok} target="_blank" rel="noreferrer">TikTok</a> · <a href={s.facebook} target="_blank" rel="noreferrer">Facebook</a>
           </p>
+          <SocialQr />
         </aside>
       </div>
     </div>

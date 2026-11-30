@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Crumbs from '../components/Crumbs'
 import ProductCard from '../components/ProductCard'
+import { collapseGroups } from '../db/variants'
 import { useDb } from '../db/store'
 import { seoFor, useSeo } from '../seo'
 import './Brands.css'
@@ -36,7 +37,7 @@ export function BrandPage() {
   const brand = db.brands.find((b) => b.id === Number(id))
   useSeo({ ...(brand ? seoFor('brand', { brand: brand.name }) : { title: `${t('brands.title')} | ${db.settings.shopName}`, description: undefined }), image: brand?.img, noindex: !brand })
   if (!brand) return <div className="container empty"><h2>{t('notFound.title')}</h2><Link className="btn btn-primary" to="/brands">{t('brands.title')}</Link></div>
-  const products = db.products.filter((p) => p.active && p.brandId === brand.id)
+  const products = collapseGroups(db.products.filter((p) => p.active && p.brandId === brand.id))
   return (
     <div className="container page">
       <Crumbs items={[{ label: t('brands.title'), to: '/brands' }, { label: brand.name }]} />

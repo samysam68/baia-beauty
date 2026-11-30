@@ -72,6 +72,7 @@ final class PublicController extends BaseApi
             'heroSlides' => $c->all('heroSlides', true),
             'posts' => $c->all('posts', true),
             'social' => $c->all('social', true),
+            'brandNews' => $c->all('brandNews', true),
             'shipping' => $c->all('shipping', true),
             'shippingRates' => $c->all('shippingRates', true),
             'seo' => $this->seoCfg->public(),

@@ -35,6 +35,9 @@
     "menu": "Menu"
   },
   "home": {
+    "newsTitle": "Brand news",
+    "kickerBrandNews": "News",
+    "newsMore": "Discover",
     "brandArt": "House of beauty · Algeria & Tunisia",
     "flipHint": "Discover",
     "kickerCats": "Explore",
@@ -125,7 +128,11 @@
     "reviewTitle": "Review title (optional)",
     "reviewText": "Your review",
     "sendReview": "Submit my review",
-    "noReviews": "No reviews yet. Be the first to share yours!"
+    "noReviews": "No reviews yet. Be the first to share yours!",
+    "format": "Size",
+    "nFormats": "{{count}} sizes",
+    "nShades": "{{count}} shades",
+    "chooseShade": "Shade"
   },
   "shop": {
     "more": "Show more ({{n}} products left)",
@@ -365,7 +372,8 @@
     "sent": "Thank you! Your message has been sent, we will reply very soon.",
     "infoTitle": "Our details",
     "error": "Could not send, please check the fields.",
-    "follow": "Follow us"
+    "follow": "Follow us",
+    "scan": "Scan to follow us"
   },
   "faq": {
     "title": "Frequently asked questions",
@@ -377,8 +385,62 @@
   },
   "team": {
     "title": "Our team",
-    "sub": "The beauty enthusiasts behind BAÏA BEAUTY.",
+    "sub": "Passionate people at your service and always ready to listen. Come meet us and chat with us on our social networks.",
     "empty": "",
     "see": "Meet the whole team"
+  },
+  "social": {
+    "title": "Follow us",
+    "sub": "Find BAÏA BEAUTY on our social networks.",
+    "qrAlt": "QR code: our social networks"
+  },
+  "maison": {
+    "seoTitle": "The BAÏA House",
+    "nav": "The House",
+    "kicker": "The BAÏA House",
+    "heroTitle": "Baia, so much more than beauty.",
+    "heroSub": "A passion. Roots. A vision.",
+    "ctaShop": "Discover the shop",
+    "ctaContact": "Contact us",
+    "storyKicker": "Our story",
+    "storyTitle": "A human and cultural adventure, at the heart of Arab-Mediterranean beauty.",
+    "story1": "Born from a deep passion for beauty and cosmetics, Baia is the result of many years of experience within renowned beauty houses and companies. A journey that shaped one conviction: beauty must be accessible, authentic and meaningful.",
+    "story2": "Baia celebrates a plural, singular and timeless beauty, where heritage meets modernity. Behind every brand, product and service we select, there is thought, conversation, discovery and high standards.",
+    "pillarsKicker": "Our values",
+    "pillarsTitle": "What guides us",
+    "p_authenticity": "Authenticity",
+    "p_authenticity_t": "Official brands and 100% authentic products, carefully selected.",
+    "p_modernity": "Modernity",
+    "p_modernity_t": "A free and bold beauty that reveals what makes you unique, without imposing standards.",
+    "p_transmission": "Transmission",
+    "p_transmission_t": "Telling stories, sharing knowledge and celebrating our heritage.",
+    "p_closeness": "Closeness",
+    "p_closeness_t": "A friend, a cousin, a sister: sincere advice, always listening.",
+    "figBrands": "Official brands",
+    "figProducts": "Products",
+    "figWilayas": "Wilayas delivered",
+    "figGovs": "Governorates in Tunisia",
+    "offerKicker": "Our offer",
+    "offerTitle": "Two ways to experience BAÏA",
+    "o_shop": "The online shop",
+    "o_shop_tags": "Fragrance · Skincare · Make-up",
+    "o_shop_t": "The greatest beauty houses, delivered to your door across Algeria and Tunisia, with cash on delivery.",
+    "o_advice": "Beauty advice",
+    "o_advice_tags": "Expertise · Listening · Guidance",
+    "o_advice_t": "Looking for a shade or building a routine? Our team of experts answers and guides you.",
+    "brandsKicker": "Our houses",
+    "brandsTitle": "{{count}} prestige brands, selected for you",
+    "brandsAll": "See all brands",
+    "coverKicker": "Our network",
+    "coverTitle": "Everywhere in Algeria and Tunisia",
+    "coverText": "Wherever you are, BAÏA delivers to your home or a pick-up point, with a clear delivery estimate and payment on receipt.",
+    "zone_dz": "Algeria",
+    "zone_dz_t": "{{count}} wilayas delivered, home or pick-up point",
+    "zone_tn": "Tunisia",
+    "zone_tn_t": "{{count}} governorates delivered",
+    "zone_cod": "Cash on delivery",
+    "zone_cod_t": "You only pay when you receive your parcel.",
+    "contactKicker": "Stay in touch",
+    "contactTitle": "Come meet us and talk with us."
   }
 }

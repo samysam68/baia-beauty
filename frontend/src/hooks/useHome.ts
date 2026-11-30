@@ -11,6 +11,7 @@ export const EMPTY_HOME: HomeContent = {
   categoriesTitle: l(),
   concept: { eyebrow: '', title: l(), text: l(), cta: l(), img: '' },
   weekPickTitle: l(),
+  newsTitle: l(),
   brandMonth: { title: l(), text: l(), cta: l() },
   socialTitle: l(),
   newsletter: { title: l(), text: l(), cta: l() },

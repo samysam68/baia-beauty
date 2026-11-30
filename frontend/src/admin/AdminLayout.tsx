@@ -46,6 +46,7 @@ export default function AdminLayout() {
       { to: '/admin/home', label: 'Page d’accueil', section: 'marketing' },
       { to: '/admin/hero', label: 'Slides d’accueil', section: 'marketing' },
       { to: '/admin/posts', label: 'Éditorial', section: 'marketing' },
+      { to: '/admin/brand-news', label: 'Actualité des marques', section: 'marketing' },
       { to: '/admin/social', label: 'Réseaux sociaux', section: 'marketing' },
       { to: '/admin/pages', label: 'Pages (À propos, Contact)', section: 'marketing' },
       { to: '/admin/faq', label: 'FAQ', section: 'marketing' },

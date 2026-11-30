@@ -8,7 +8,7 @@ use Doctrine\DBAL\Connection;
 final class DemoSeeder
 {
     private const TABLES = ['funnel_events', 'page_views', 'sessions', 'sms_logs', 'activity_log', 'campaigns', 'settings', 'order_status_history', 'order_items', 'orders',
-        'cart_items', 'carts', 'shipping_zones', 'shipping_rates', 'cms_pages', 'faqs', 'contact_messages', 'promo_codes', 'samples', 'wishlists', 'reviews', 'search_logs', 'otp_codes', 'product_sizes', 'product_shades', 'product_images', 'products', 'brands',
+        'cart_items', 'carts', 'shipping_zones', 'shipping_rates', 'cms_pages', 'faqs', 'contact_messages', 'promo_codes', 'samples', 'wishlists', 'reviews', 'search_logs', 'otp_codes', 'product_sizes', 'product_shades', 'product_images', 'products', 'brand_news', 'brands',
         'subcategories', 'categories', 'addresses', 'newsletter_subscribers', 'hero_slides', 'editorial_posts', 'social_posts', 'users'];
 
     private const CATS = [

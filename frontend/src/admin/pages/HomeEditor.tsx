@@ -123,6 +123,11 @@ export default function HomeEditor() {
           </section>
           <section className="card"><h2>Choix de la semaine</h2><div className="form-grid"><L3Input label="Titre de la section" value={h.weekPickTitle} onChange={(v) => set('weekPickTitle', v)} defKey="home.weekPick" /></div></section>
           <section className="card">
+            <h2>Actualité des marques</h2>
+            <p className="muted small">Les cartes se gèrent dans <Link to="/admin/brand-news">Actualité des marques</Link>.</p>
+            <div className="form-grid"><L3Input label="Titre de la section" value={h.newsTitle} onChange={(v) => set('newsTitle', v)} defKey="home.newsTitle" /></div>
+          </section>
+          <section className="card">
             <h2>Marque du mois</h2>
             <p className="muted small">La marque et son image se choisissent dans Catalogue → Marques (« marque du mois »).</p>
             <div className="form-grid">

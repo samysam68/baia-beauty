@@ -12,6 +12,8 @@ realtime.env
 deploy/baia-deploy.zip
 backend/public/uploads/*
 !backend/public/uploads/team/
+!backend/public/uploads/news/
+!backend/public/uploads/categories/
 *.log
 
 # Documents internes et exports : jamais publiés
@@ -29,3 +31,5 @@ __pycache__/
 deploy/obf-cache.json
 deploy/obf-images.sql
 deploy/render/mailtrap.env
+# Documents reçus du client (lourds) : jamais publiés
+/*.pptx

@@ -16,7 +16,7 @@ export const EMPTY_SETTINGS: DbState['settings'] = {
 }
 
 const EMPTY: DbState = {
-  version: 3, settings: EMPTY_SETTINGS, products: [], brands: [], categories: [], subcategories: [], samples: [], heroSlides: [], posts: [], social: [], orders: [],
+  version: 3, settings: EMPTY_SETTINGS, products: [], brands: [], categories: [], subcategories: [], samples: [], heroSlides: [], posts: [], social: [], brandNews: [], orders: [],
   promos: [], shipping: [], shippingRates: [], pages: [], faqs: [], team: [], messages: [], subscribers: [], campaigns: [], adminUsers: [], activity: [],
 }
 

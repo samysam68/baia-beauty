@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import Icon from './Icon'
 import { useDb } from '../db/store'
 import { matchesWords, norm, productHaystack } from '../db/search'
+import { baseName, collapseGroups } from '../db/variants'
 import { useLang, useMoney } from '../hooks/useMoney'
 import './SearchBox.css'
 
@@ -50,8 +51,9 @@ export default function SearchBox() {
       scored.push({ p: it.p, s: (name.startsWith(n) ? 0 : name.includes(n) ? 1 : 2) * 1000 - it.p.sold })
     }
     scored.sort((a, b) => a.s - b.s)
+    const uniq = collapseGroups(scored.map((x) => x.p)) // une suggestion par produit (pas une par format / teinte)
     return {
-      products: scored.slice(0, 6).map((x) => x.p),
+      products: uniq.slice(0, 6),
       brands: db.brands.filter((b) => b.active && norm(b.name).includes(n)).slice(0, 3),
       cats: db.categories.filter((c) => c.active && norm(`${c.name.fr} ${c.name.en} ${c.name.ar}`).includes(n)).slice(0, 2),
       // sous-catégories : par leur nom ou par celui de leur catégorie (« peau sèche », « crème sèche »…)
@@ -60,7 +62,7 @@ export default function SearchBox() {
         if (!s.active || !c || !c.active) return []
         return matchesWords(norm(`${c.name.fr} ${c.name.en} ${c.name.ar} ${s.name.fr} ${s.name.en} ${s.name.ar}`), dq) ? [{ s, c }] : []
       }).slice(0, 4),
-      total: scored.length,
+      total: uniq.length,
     }
   }, [dq, index, db.brands, db.categories, db.subcategories])
 
@@ -107,7 +109,7 @@ export default function SearchBox() {
           {res.products.map((p) => (
             <Link key={p.id} to={`/p/${p.id}`} role="option" aria-selected={hi === idx(`p${p.id}`)} className={`search__row${hi === idx(`p${p.id}`) ? ' is-hi' : ''}`}>
               <img src={p.img} alt="" loading="lazy" />
-              <span className="search__name">{p.name}<small>{db.brands.find((b) => b.id === p.brandId)?.name}</small></span>
+              <span className="search__name">{p.group ? baseName(p.name) : p.name}<small>{db.brands.find((b) => b.id === p.brandId)?.name}</small></span>
               <strong>{money(p.price)}</strong>
             </Link>
           ))}

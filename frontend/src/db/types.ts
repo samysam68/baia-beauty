@@ -11,6 +11,12 @@ export interface Product {
   cat: CategoryKey
   /** id de la sous-catégorie (facultatif) */
   sub?: number | null
+  /** variantes : même `group` = même produit (formats d'un parfum, teintes d'un maquillage) */
+  group?: string | null
+  /** libellé de la variante : « 100 ml », nom de teinte… */
+  variant?: string
+  /** couleur de la pastille de teinte (#rrggbb), facultative */
+  vcolor?: string
   sku: string
   name: string
   desc: L3
@@ -67,6 +73,8 @@ export interface Brand { id: number; name: string; img: string; featured: boolea
 export interface Sample { id: number; name: string; note: string; img: string; stock: number; active: boolean }
 export interface HeroSlide { id: number; img: string; video?: string; to: string; title: L3; text: L3; cta: L3; order: number; active: boolean }
 export interface Post { id: number; category: 'brand' | 'tutorial' | 'trend' | 'guide'; img: string; title: L3; excerpt: L3; body: L3; date: string; published: boolean }
+/** Actualité des marques (accueil) : visuel + marque (facultative) + titre + texte + lien. */
+export interface BrandNews { id: number; brandId: number | null; img: string; logo: string; title: L3; text: L3; link: string; order: number; active: boolean }
 export interface Social { id: number; platform: 'instagram' | 'tiktok'; handle: string; img: string; url: string; active: boolean }
 
 export type OrderStatus = 'pending' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled' | 'returned'
@@ -215,6 +223,7 @@ export interface HomeContent {
   categoriesTitle: L3
   concept: { eyebrow: string; title: L3; text: L3; cta: L3; img: string }
   weekPickTitle: L3
+  newsTitle: L3
   brandMonth: { title: L3; text: L3; cta: L3 }
   socialTitle: L3
   newsletter: { title: L3; text: L3; cta: L3 }
@@ -234,6 +243,7 @@ export interface DbState {
   heroSlides: HeroSlide[]
   posts: Post[]
   social: Social[]
+  brandNews: BrandNews[]
   orders: Order[]
   promos: Promo[]
   shipping: ShippingZone[]
@@ -252,5 +262,5 @@ export interface DbState {
 }
 
 export type CollKey =
-  | 'products' | 'brands' | 'categories' | 'subcategories' | 'samples' | 'heroSlides' | 'posts' | 'social'
+  | 'products' | 'brands' | 'categories' | 'subcategories' | 'samples' | 'heroSlides' | 'posts' | 'social' | 'brandNews'
   | 'promos' | 'shipping' | 'shippingRates' | 'pages' | 'faqs' | 'team' | 'messages' | 'subscribers' | 'adminUsers' | 'campaigns'

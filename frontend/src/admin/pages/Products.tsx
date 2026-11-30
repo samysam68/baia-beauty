@@ -187,6 +187,25 @@ export function ProductForm() {
             </div>
           </section>
 
+          {/* Variantes : les produits avec le même code de groupe sont UN seul produit sur le site (formats d'un parfum, teintes d'un maquillage) */}
+          <section className="card">
+            <h2>Variantes (formats / teintes)</h2>
+            <p className="muted small">Les produits qui ont le <b>même code de groupe</b> s'affichent comme un seul produit : une seule carte dans la boutique et un choix de format (ou des pastilles de teintes) sur la fiche. Chaque variante garde son prix, son stock et ses photos.</p>
+            <div className="form-grid">
+              <Field label="Code de groupe" error={errs.group} hint="Ex. BP_100009496 — copiez le code d'une variante existante pour rattacher ce produit. Vide = produit seul."><input className="ainput" value={p.group ?? ''} onChange={(e) => set('group', e.target.value.trim() || null)} maxLength={60} /></Field>
+              <Field label="Libellé de la variante" error={errs.variant} hint="Format : « 100 ml ». Teinte : « 999 Rouge Dior »."><input className="ainput" value={p.variant ?? ''} onChange={(e) => set('variant', e.target.value)} maxLength={80} /></Field>
+              <Field label="Couleur de la pastille (teintes)" error={errs.vcolor} hint="Facultatif : sinon la pastille montre la photo du produit.">
+                <span className="btn-row"><input type="color" value={p.vcolor || '#b4234a'} onChange={(e) => set('vcolor', e.target.value)} aria-label="Couleur" /><input className="ainput" value={p.vcolor ?? ''} placeholder="#b4234a" onChange={(e) => set('vcolor', e.target.value.trim())} maxLength={7} />{p.vcolor && <button type="button" className="abtn abtn--ghost" onClick={() => set('vcolor', '')}>Retirer</button>}</span>
+              </Field>
+            </div>
+            {p.group && (() => {
+              const sibs = db.products.filter((x) => x.group === p.group && x.id !== p.id)
+              return sibs.length > 0 ? (
+                <p className="muted small">Autres variantes du groupe ({sibs.length}) : {sibs.slice(0, 12).map((x, i) => <span key={x.id}>{i > 0 && ' · '}<Link to={`/admin/products/${x.id}`}>{x.variant || x.sku}</Link></span>)}{sibs.length > 12 && ' …'}</p>
+              ) : <p className="muted small">Aucune autre variante avec ce code pour l'instant.</p>
+            })()}
+          </section>
+
           <section className="card">
             <div className="row-between"><h2>Descriptions</h2>
               <div className="seg">{(['fr', 'en', 'ar'] as const).map((l) => <button key={l} className={lang === l ? 'is-on' : ''} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}</div></div>
